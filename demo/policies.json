@@ -1,0 +1,1189 @@
+{
+ "order": "Site rules are evaluated first, then Template, then Global, then the System defaults (allow). A site that ends with its own deny never reaches Template/Global for lateral traffic.",
+ "security": [
+  {
+   "scope": "Global (every site)",
+   "cols": [
+    "#",
+    "Rule",
+    "Source",
+    "Destination",
+    "Ports",
+    "Action",
+    "Why"
+   ],
+   "rows": [
+    [
+     "1",
+     "GLOBAL-ALLOW-DNS-NTP",
+     "Private Subnets",
+     "Private Subnets",
+     "PORT-DNS-NTP (53, udp 123)",
+     "Accept",
+     "Infrastructure always works: DNS and NTP to internal resolvers"
+    ],
+    [
+     "2",
+     "GLOBAL-BLOCK-LEGACY-LATERAL",
+     "Private Subnets",
+     "Private Subnets",
+     "PORT-LEGACY-LATERAL (SMB, NetBIOS, RPC, LLMNR, Telnet, FTP, TFTP)",
+     "Drop",
+     "Ransomware spreads over these; block them between internal hosts at every site"
+    ],
+    [
+     "3",
+     "GLOBAL-BLOCK-RDP-LATERAL",
+     "Private Subnets",
+     "Private Subnets",
+     "3389",
+     "Drop",
+     "No lateral RDP anywhere"
+    ]
+   ]
+  },
+  {
+   "scope": "Template: VB ZT 600 Standalone Local DHCP Server (STL01, NYC)",
+   "cols": [
+    "#",
+    "Rule",
+    "Zones",
+    "Source -> Destination",
+    "Ports",
+    "Action",
+    "Why"
+   ],
+   "rows": [
+    [
+     "1",
+     "TPL-ALL-TO-GUEST-DROP",
+     "any -> Guest Zone",
+     "All -> All",
+     "any",
+     "Drop",
+     "Nothing may start a session into the guest network"
+    ],
+    [
+     "2",
+     "TPL-GUEST-ZPA-DROP",
+     "Guest Zone -> any",
+     "All -> All ZPA App Segments",
+     "any",
+     "Drop",
+     "Guests never reach private apps"
+    ],
+    [
+     "3",
+     "TPL-GUEST-INTERNET-ALLOW",
+     "Guest Zone -> any",
+     "All -> NOT Private Subnets",
+     "any",
+     "Accept",
+     "Guests get internet"
+    ],
+    [
+     "4",
+     "TPL-GUEST-ALL-DROP",
+     "Guest Zone -> any",
+     "All -> All",
+     "any",
+     "Drop",
+     "...and nothing else"
+    ]
+   ]
+  },
+  {
+   "scope": "Site: STL01 St. Louis plant",
+   "cols": [
+    "#",
+    "Rule",
+    "Source",
+    "Destination",
+    "Ports",
+    "Action",
+    "Kill switch",
+    "Why"
+   ],
+   "rows": [
+    [
+     "1",
+     "Local_Int_GUEST-DROP",
+     "Local interface IPs",
+     "10.10.40.0/24 (dst zone Guest)",
+     "All",
+     "Drop",
+     "",
+     "Guest copy of the template set (site level, evaluated first)"
+    ],
+    [
+     "2",
+     "GUEST_ZPA-DROP",
+     "Guest Zone",
+     "All ZPA App Segments",
+     "All",
+     "Drop",
+     "",
+     "Guests never reach private apps"
+    ],
+    [
+     "3",
+     "GUEST_Internet-ALLOW",
+     "Guest Zone",
+     "NOT Private Subnets",
+     "All",
+     "Accept",
+     "",
+     "Guests get internet"
+    ],
+    [
+     "4",
+     "GUEST_All-DROP",
+     "Guest Zone",
+     "All",
+     "All",
+     "Drop",
+     "",
+     "Guests reach nothing internal"
+    ],
+    [
+     "5",
+     "All_GUEST-DROP",
+     "All",
+     "Guest Zone",
+     "All",
+     "Drop",
+     "",
+     "Nothing internal reaches guests"
+    ],
+    [
+     "6",
+     "KS-YELLOW-BLOCK-REMOTE-ADMIN",
+     "All",
+     "NET-OT-ALL",
+     "SVC-REMOTE-ADMIN (SSH, RDP, 445)",
+     "Drop",
+     "yellow",
+     "Yellow: stop remote admin into OT"
+    ],
+    [
+     "7",
+     "KS-ORANGE-BLOCK-REMOTE-ADMIN",
+     "All",
+     "NET-OT-ALL",
+     "SVC-REMOTE-ADMIN",
+     "Drop",
+     "orange",
+     "Orange repeats it (levels are not cumulative)"
+    ],
+    [
+     "8",
+     "KS-ORANGE-ISOLATE-IT-FROM-OT",
+     "NET-IT-VLAN20",
+     "NET-OT-ALL",
+     "All",
+     "Drop",
+     "orange",
+     "Orange: cut IT off from OT"
+    ],
+    [
+     "9",
+     "KS-RED-PLANT-LOCKDOWN",
+     "All",
+     "All",
+     "All",
+     "Drop",
+     "red",
+     "Red: full lockdown"
+    ],
+    [
+     "10",
+     "KS-DECOY-TRAP",
+     "All",
+     "NET-DECOY-OT (10.10.60.100)",
+     "All",
+     "Accept",
+     "",
+     "Lets an attacker reach the decoy so the decoy can trip Red"
+    ],
+    [
+     "11",
+     "PLANT-DNS-TO-ZTB",
+     "All",
+     "Local interface IPs",
+     "PORT-DNS",
+     "Accept",
+     "",
+     "Devices keep DNS under the drops below"
+    ],
+    [
+     "12",
+     "PLANT-HMI1-PLC1",
+     "GRP-HMI-LINE1",
+     "GRP-PLC-LINE1",
+     "SVC-MODBUS 502",
+     "Accept",
+     "",
+     "Line 1 HMI reads only Line 1 PLCs"
+    ],
+    [
+     "13",
+     "PLANT-HMI2-PLC2",
+     "GRP-HMI-LINE2",
+     "GRP-PLC-LINE2",
+     "SVC-MODBUS",
+     "Accept",
+     "",
+     "Line 2 HMI reads only Line 2 PLCs"
+    ],
+    [
+     "14",
+     "PLANT-SCADA-PLC",
+     "GRP-SCADA",
+     "GRP-PLC-ALL",
+     "SVC-MODBUS",
+     "Accept",
+     "",
+     "SCADA (L3) polls all PLCs"
+    ],
+    [
+     "15",
+     "PLANT-HIST-SCADA",
+     "GRP-HISTORIAN",
+     "GRP-SCADA",
+     "SVC-OPCUA 4840",
+     "Accept",
+     "",
+     "Historian pulls from SCADA"
+    ],
+    [
+     "16",
+     "PLANT-EWS-PLC-MODBUS",
+     "GRP-ENGWS",
+     "GRP-PLC-ALL",
+     "SVC-MODBUS",
+     "Accept",
+     "",
+     "Engineering WS reads PLCs"
+    ],
+    [
+     "17",
+     "PLANT-EWS-PLC-SSH",
+     "GRP-ENGWS",
+     "GRP-PLC-ALL",
+     "SSH",
+     "Accept",
+     "",
+     "Engineering WS programs PLCs"
+    ],
+    [
+     "18",
+     "PLANT-EWS-HMI-SSH",
+     "GRP-ENGWS",
+     "GRP-HMI-ALL",
+     "SSH",
+     "Accept",
+     "",
+     "Engineering WS manages HMIs"
+    ],
+    [
+     "19",
+     "PLANT-IT-HIST",
+     "NET-IT-VLAN20",
+     "GRP-HISTORIAN",
+     "PORT-HTTPS",
+     "Accept",
+     "",
+     "The only IT to OT flow: historian dashboard"
+    ],
+    [
+     "20",
+     "PLANT-IT-PRINTER",
+     "NET-IT-VLAN20",
+     "GRP-PRINTER",
+     "SVC-JETDIRECT 9100",
+     "Accept",
+     "",
+     "IT prints labels"
+    ],
+    [
+     "21",
+     "PLANT-CAM-CLOUD",
+     "GRP-CAMERA",
+     "DOM-CAMERA-CLOUD (verkada.com, *.verkada.com)",
+     "PORT-HTTPS",
+     "Accept",
+     "",
+     "Camera reaches its vendor cloud only"
+    ],
+    [
+     "22",
+     "PLANT-L3-PATCH",
+     "NET-OT-VLAN30",
+     "NET-PATCH-REPO (FQDN in a Network object)",
+     "PORT-HTTPS",
+     "Accept",
+     "",
+     "Superseded by 23 (network FQDN does not follow CDN IPs)"
+    ],
+    [
+     "23",
+     "PLANT-L3-PATCH-DOMAIN",
+     "NET-OT-VLAN30",
+     "DOM-PATCH-REPO (deb.debian.org)",
+     "PORT-HTTPS",
+     "Accept",
+     "",
+     "L3 servers reach only the patch repo"
+    ],
+    [
+     "24",
+     "PLANT-PRINTER-CLOUD",
+     "GRP-PRINTER",
+     "DOM-PRINTER-CLOUD (hpsmart.com, hpeprint.com + subdomains)",
+     "PORT-HTTPS",
+     "Accept",
+     "",
+     "Printer reaches HP cloud print / firmware only"
+    ],
+    [
+     "25",
+     "PLANT-OT-NO-INET",
+     "NET-OT-ALL",
+     "NOT Private Subnets",
+     "All",
+     "Drop",
+     "",
+     "OT has no internet"
+    ],
+    [
+     "26",
+     "PLANT-IOT-NO-INET",
+     "NET-IOT",
+     "NOT Private Subnets",
+     "All",
+     "Drop",
+     "",
+     "IoT has no internet (the two vendor-cloud rules above are the exceptions)"
+    ],
+    [
+     "27",
+     "PLANT-OT-EW-DROP",
+     "NET-OT-ALL",
+     "NET-OT-ALL",
+     "All",
+     "Drop",
+     "",
+     "Everything else inside OT is denied, even on the same VLAN"
+    ],
+    [
+     "28",
+     "PLANT-IT-TO-OT-DROP",
+     "NET-IT-VLAN20",
+     "NET-OT-ALL",
+     "All",
+     "Drop",
+     "",
+     "IT cannot reach OT"
+    ],
+    [
+     "29",
+     "PLANT-OT-TO-IT-DROP",
+     "NET-OT-ALL",
+     "NET-IT-VLAN20",
+     "All",
+     "Drop",
+     "",
+     "OT cannot reach IT"
+    ],
+    [
+     "30",
+     "PLANT-IT-TO-IOT-DROP",
+     "NET-IT-VLAN20",
+     "NET-IOT",
+     "All",
+     "Drop",
+     "",
+     "IT cannot browse IoT"
+    ],
+    [
+     "31",
+     "PLANT-IOT-TO-PRIV-DROP",
+     "NET-IOT",
+     "Private Subnets",
+     "All",
+     "Drop",
+     "",
+     "IoT cannot reach anything internal"
+    ],
+    [
+     "32",
+     "Deny-All-EW-STL01",
+     "LAN Zone",
+     "LAN Zone",
+     "All",
+     "Reject",
+     "",
+     "Site-wide default deny for east-west"
+    ],
+    [
+     "-",
+     "System-Allow-Local-Traffic / System-All-Networks",
+     "",
+     "",
+     "",
+     "Accept",
+     "",
+     "Built-in defaults (after Template and Global)"
+    ]
+   ]
+  },
+  {
+   "scope": "Site: ZTB-US-DAL Dallas plant + role-based VLAN 20",
+   "cols": [
+    "#",
+    "Rule",
+    "Source",
+    "Destination",
+    "Ports",
+    "Action",
+    "Kill switch",
+    "Why"
+   ],
+   "rows": [
+    [
+     "1",
+     "DAL-PLANT-KS-YELLOW-REMOTE-ADMIN",
+     "NET-DAL-ALL",
+     "NET-DAL-OT",
+     "SVC-REMOTE-ADMIN",
+     "Drop",
+     "yellow",
+     "Yellow: no remote admin into OT"
+    ],
+    [
+     "2",
+     "DAL-PLANT-KS-ORANGE-REMOTE-ADMIN",
+     "NET-DAL-ALL",
+     "NET-DAL-OT",
+     "SVC-REMOTE-ADMIN",
+     "Drop",
+     "orange",
+     "Orange repeats it"
+    ],
+    [
+     "3",
+     "DAL-PLANT-KS-ORANGE-ISOLATE-IT",
+     "NET-DAL-IT",
+     "NET-DAL-OT",
+     "All",
+     "Drop",
+     "orange",
+     "Orange: cut IT off from OT"
+    ],
+    [
+     "4",
+     "DAL-PLANT-KS-RED-LOCKDOWN",
+     "NET-DAL-ALL",
+     "NET-DAL-ALL",
+     "All",
+     "Drop",
+     "red",
+     "Red: lockdown"
+    ],
+    [
+     "5",
+     "DAL-PLANT-DNS",
+     "NET-DAL-ALL",
+     "NET-DAL-DNS (10.0.100.100)",
+     "PORT-DNS",
+     "Accept",
+     "",
+     "Keep DNS to the DC resolver"
+    ],
+    [
+     "6",
+     "DAL-PLANT-HMI1-PLC1",
+     "GRP-DAL-HMI-LINE1",
+     "GRP-DAL-PLC-LINE1",
+     "SVC-MODBUS",
+     "Accept",
+     "",
+     "HMI reads its PLCs"
+    ],
+    [
+     "7",
+     "DAL-PLANT-SCADA-PLC",
+     "GRP-DAL-SCADA",
+     "GRP-DAL-PLC-LINE1",
+     "SVC-MODBUS",
+     "Accept",
+     "",
+     "SCADA polls PLCs"
+    ],
+    [
+     "8",
+     "DAL-PLANT-EWS-PLC-MODBUS",
+     "GRP-DAL-ENGWS",
+     "GRP-DAL-PLC-LINE1",
+     "SVC-MODBUS",
+     "Accept",
+     "",
+     "EWS reads PLCs"
+    ],
+    [
+     "9",
+     "DAL-PLANT-EWS-OT-SSH",
+     "GRP-DAL-ENGWS",
+     "NET-DAL-OT",
+     "SSH",
+     "Accept",
+     "",
+     "EWS manages OT devices"
+    ],
+    [
+     "10",
+     "DAL-PLANT-IT-SCADA-OPCUA",
+     "NET-DAL-IT",
+     "GRP-DAL-SCADA",
+     "SVC-OPCUA",
+     "Accept",
+     "",
+     "The one IT to OT flow"
+    ],
+    [
+     "11",
+     "DAL-PLANT-CAM-CLOUD",
+     "GRP-DAL-CAMERA",
+     "NOT Private Subnets",
+     "PORT-HTTPS",
+     "Accept",
+     "",
+     "Camera to vendor cloud"
+    ],
+    [
+     "12",
+     "DAL-PLANT-OT-NO-INET",
+     "NET-DAL-OT",
+     "NOT Private Subnets",
+     "All",
+     "Drop",
+     "",
+     "OT has no internet"
+    ],
+    [
+     "13",
+     "DAL-PLANT-IOT-NO-INET",
+     "NET-DAL-IOT",
+     "NOT Private Subnets",
+     "All",
+     "Drop",
+     "",
+     "IoT has no internet"
+    ],
+    [
+     "14",
+     "DAL-PLANT-OT-EW-DROP",
+     "NET-DAL-OT",
+     "NET-DAL-OT",
+     "All",
+     "Drop",
+     "",
+     "Everything else inside OT is denied"
+    ],
+    [
+     "15",
+     "DAL-PLANT-IT-TO-OT-DROP",
+     "NET-DAL-IT",
+     "NET-DAL-OT",
+     "All",
+     "Drop",
+     "",
+     "IT cannot reach OT"
+    ],
+    [
+     "16",
+     "DAL-PLANT-OT-TO-IT-DROP",
+     "NET-DAL-OT",
+     "NET-DAL-IT",
+     "All",
+     "Drop",
+     "",
+     "OT cannot reach IT"
+    ],
+    [
+     "17",
+     "DAL-PLANT-IT-TO-IOT-DROP",
+     "NET-DAL-IT",
+     "NET-DAL-IOT",
+     "All",
+     "Drop",
+     "",
+     "IT cannot browse IoT"
+    ],
+    [
+     "18",
+     "DAL-PLANT-IOT-TO-PRIV-DROP",
+     "NET-DAL-IOT",
+     "Private Subnets",
+     "All",
+     "Drop",
+     "",
+     "IoT reaches nothing internal"
+    ],
+    [
+     "19",
+     "DAL-KS-YELLOW-BLOCK-REMOTE-ADMIN",
+     "NET-DAL-ALL",
+     "GRP-DAL-IOT",
+     "SVC-REMOTE-ADMIN",
+     "Reject",
+     "yellow",
+     "Older VLAN 20 kill-switch tier"
+    ],
+    [
+     "20",
+     "DAL-KS-RED-LOCKDOWN",
+     "NET-DAL-ALL",
+     "NET-DAL-ALL",
+     "All",
+     "Reject",
+     "red",
+     "Older VLAN 20 red tier"
+    ],
+    [
+     "21",
+     "DAL-IOT-TO-WEB-TELEMETRY",
+     "GRP-DAL-IOT",
+     "GRP-DAL-WEB",
+     "HTTP",
+     "Accept",
+     "",
+     "IoT telemetry to the web tier"
+    ],
+    [
+     "22",
+     "DAL-WEB-POLL-IOT",
+     "GRP-DAL-WEB",
+     "GRP-DAL-IOT",
+     "8080",
+     "Accept",
+     "",
+     "Web polls IoT API"
+    ],
+    [
+     "23",
+     "DAL-JUMP-SSH",
+     "GRP-DAL-JUMP",
+     "GRP-DAL-VLAN20-HOSTS",
+     "SSH",
+     "Accept",
+     "",
+     "Jump host administers VLAN 20"
+    ],
+    [
+     "24",
+     "Protocol Block",
+     "Lab-IOT (tag)",
+     "Lab-IOT (tag)",
+     "3389",
+     "Reject",
+     "",
+     "No RDP between IoT (tag-based)"
+    ],
+    [
+     "25",
+     "Lab-Trusted",
+     "lab-trusted (tag)",
+     "lab-trusted (tag)",
+     "All",
+     "Accept",
+     "",
+     "Explicitly trusted pair"
+    ],
+    [
+     "26",
+     "Lab-EW-Block",
+     "Lab-IOT (tag)",
+     "Lab-IOT (tag)",
+     "All",
+     "Reject",
+     "",
+     "IoT to IoT lateral blocked"
+    ],
+    [
+     "27",
+     "DAL-DENY-ALL-EW",
+     "NET-DAL-ALL",
+     "GRP-DAL-VLAN20-HOSTS",
+     "All",
+     "Reject",
+     "",
+     "Default deny on VLAN 20"
+    ]
+   ]
+  },
+  {
+   "scope": "ZIA (Zscaler cloud, lab locations)",
+   "cols": [
+    "#",
+    "Rule",
+    "Where",
+    "Match",
+    "Action",
+    "Why"
+   ],
+   "rows": [
+    [
+     "FW 4",
+     "LAB-GEO-BLOCK-RU-KP-CN",
+     "Firewall Filtering",
+     "Destination country: Russia, North Korea, China",
+     "Block/Reset",
+     "No traffic to sanctioned or high-risk countries, whatever the app"
+    ],
+    [
+     "SaaS 1",
+     "LAB-AI-BLOCK-DEEPSEEK",
+     "SaaS Application Policy > AI & ML",
+     "DeepSeek (all 11 app variants)",
+     "Block",
+     "Shadow AI gets a block page; ChatGPT and Gemini stay allowed"
+    ],
+    [
+     "URL",
+     "LAB-BRANCH-BLOCK-GAMBLING",
+     "URL Filtering",
+     "Gambling category",
+     "Block",
+     "Branch users get the Zscaler block page"
+    ]
+   ]
+  }
+ ],
+ "forwarding": [
+  {
+   "scope": "STL01 forwarding",
+   "cols": [
+    "#",
+    "Rule",
+    "Source",
+    "Destination",
+    "Method",
+    "Why"
+   ],
+   "rows": [
+    [
+     "1",
+     "Zoom-Direct-Breakout",
+     "ZTB Network",
+     "Zoom-Required-FQDNs / IPs (Zoom ports)",
+     "LAN/WAN ge5 direct",
+     "Real-time media skips the proxy (objects synced from Zoom's list)"
+    ],
+    [
+     "2",
+     "Guest-Direct-Internet",
+     "10.10.40.0/24",
+     "NOT Private Subnets",
+     "LAN/WAN ge5 direct",
+     "Guests break out locally, not through ZIA"
+    ],
+    [
+     "3",
+     "Default-ZPA-PBR",
+     "ZTB Network",
+     "All ZPA App Segments",
+     "ZPA",
+     "Private apps by FQDN go to ZPA"
+    ],
+    [
+     "4",
+     "RT-to-DC",
+     "10.10.80.0/24 (RT-LEGACY), VLAN 50 cameras, VLAN 70 phones",
+     "10.0.110.0/24, 10.0.120.0/24",
+     "Routed Tunnel",
+     "Legacy app (VLAN 110) and voice (VLAN 120): things ZPA cannot carry"
+    ],
+    [
+     "5",
+     "RT-to-DAL",
+     "10.10.80.0/24",
+     "10.20.80.0/24",
+     "Routed Tunnel",
+     "Plant to plant via the RT hub (hub-and-spoke)"
+    ],
+    [
+     "6",
+     "Default-App-Segment-PBR",
+     "Local interface IPs",
+     "All ZPA App Segments (53, 67)",
+     "ZPA",
+     "The ZTB's own DNS/DHCP to private servers"
+    ],
+    [
+     "7",
+     "Default ZScaler Rule",
+     "All",
+     "Zscaler IPs",
+     "LAN/WAN",
+     "Reach the Zscaler cloud itself"
+    ],
+    [
+     "8",
+     "Default ZIA Rule",
+     "ZTB Network",
+     "NOT Private Subnets",
+     "ZIA-DTLS",
+     "All other internet goes through ZIA"
+    ]
+   ]
+  },
+  {
+   "scope": "DAL forwarding",
+   "cols": [
+    "#",
+    "Rule",
+    "Source",
+    "Destination",
+    "Method",
+    "Why"
+   ],
+   "rows": [
+    [
+     "1",
+     "Bypass ZTE",
+     "All",
+     "bypass-domain, ByPass FQDN (Webex, Zoom)",
+     "LAN/WAN ge2 direct",
+     "SaaS bypass"
+    ],
+    [
+     "2",
+     "RT-to-STL",
+     "10.20.80.0/24",
+     "10.10.80.0/24",
+     "Routed Tunnel",
+     "Site to site"
+    ],
+    [
+     "3",
+     "RT-to-DC",
+     "10.20.80.0/24",
+     "10.0.110.0/24, 10.0.120.0/24",
+     "Routed Tunnel",
+     "To the DC"
+    ],
+    [
+     "4",
+     "Default-ZPA-PBR",
+     "ZTB Network",
+     "All ZPA App Segments",
+     "ZPA",
+     "Private apps"
+    ],
+    [
+     "5",
+     "Default-App-Segment-PBR",
+     "Local interface IPs",
+     "All ZPA App Segments (53, 67)",
+     "ZPA",
+     "ZTB's own DNS/DHCP"
+    ],
+    [
+     "6",
+     "Default ZScaler Rule",
+     "All",
+     "Zscaler IPs",
+     "LAN/WAN",
+     ""
+    ],
+    [
+     "7",
+     "Default ZIA Rule",
+     "ZTB Network",
+     "NOT Private Subnets",
+     "ZIA-DTLS",
+     "Internet through ZIA"
+    ]
+   ]
+  }
+ ],
+ "dns": [
+  {
+   "scope": "STL01 DNS",
+   "cols": [
+    "#",
+    "Rule",
+    "Source",
+    "Domains",
+    "Action",
+    "Why"
+   ],
+   "rows": [
+    [
+     "1",
+     "Guest_Internal_DNS_Reject",
+     "10.10.40.0/24",
+     "vbztbranch-domains (*.vbztbranch.us), All ZPA App Segments",
+     "Reject (5)",
+     "Guests cannot even learn internal names"
+    ],
+    [
+     "2",
+     "Guest_Public_DNS",
+     "10.10.40.0/24",
+     "All Domains",
+     "Redirect to WAN DNS",
+     "Guests resolve the internet with public DNS"
+    ],
+    [
+     "3",
+     "Guest_DNS_Reject",
+     "10.10.40.0/24",
+     "All Domains",
+     "Reject (5)",
+     "Fallback if WAN DNS fails"
+    ],
+    [
+     "4",
+     "Default Zscaler Domains",
+     "All",
+     "All Zscaler Domains",
+     "WAN DNS, cache high",
+     ""
+    ],
+    [
+     "5",
+     "Default ZPA DNS",
+     "All",
+     "All ZPA App Segments",
+     "ZPA DNS, cache low",
+     "App FQDNs get ZPA synthetic IPs"
+    ],
+    [
+     "6",
+     "Default DNS",
+     "All",
+     "All Domains",
+     "Private DNS (10.0.100.100)",
+     "Everything else to the corporate resolver"
+    ]
+   ]
+  },
+  {
+   "scope": "DAL DNS",
+   "cols": [
+    "#",
+    "Rule",
+    "Source",
+    "Domains",
+    "Action",
+    "Why"
+   ],
+   "rows": [
+    [
+     "1",
+     "Default Zscaler Domains",
+     "All",
+     "All Zscaler Domains",
+     "WAN DNS",
+     ""
+    ],
+    [
+     "2",
+     "Default ZPA DNS",
+     "All",
+     "All ZPA App Segments",
+     "ZPA DNS",
+     "App FQDNs get ZPA synthetic IPs"
+    ],
+    [
+     "3",
+     "Default DNS",
+     "All",
+     "All Domains",
+     "Private DNS",
+     ""
+    ]
+   ]
+  }
+ ],
+ "objects": {
+  "cols": [
+   "Object",
+   "Type",
+   "Members",
+   "Used for"
+  ],
+  "rows": [
+   [
+    "GRP-PLC-LINE1 / -LINE2 / -ALL",
+    "Device (dynamic, tags)",
+    "type:plc + line:1|2",
+    "Who is a PLC follows the tag, not the IP"
+   ],
+   [
+    "GRP-HMI-LINE1 / -LINE2 / -ALL",
+    "Device (dynamic)",
+    "type:hmi + line",
+    "HMI allows"
+   ],
+   [
+    "GRP-SCADA, GRP-HISTORIAN, GRP-ENGWS",
+    "Device (dynamic)",
+    "scada / historian / engws tags",
+    "L3 roles"
+   ],
+   [
+    "GRP-CAMERA, GRP-PRINTER",
+    "Device (dynamic)",
+    "camera / printer tags",
+    "IoT roles"
+   ],
+   [
+    "GRP-DAL-*",
+    "Device",
+    "dal-plc-line1, dal-hmi-line1, dal-scada, dal-engws, dal-camera",
+    "Dallas roles; follow a device from /32 to /28"
+   ],
+   [
+    "NET-OT-ALL",
+    "Network",
+    "10.10.30.0/24, 10.10.60.0/24",
+    "STL OT zone"
+   ],
+   [
+    "NET-IT-VLAN20 / NET-IOT",
+    "Network",
+    "10.10.20.0/24 / 10.10.50.0/24",
+    "STL IT / IoT"
+   ],
+   [
+    "NET-DAL-OT / -IT / -IOT / -ALL",
+    "Network",
+    "10.20.30+50 / 10.20.20 / 10.20.60 / 10.20.0.0/16",
+    "Dallas zones"
+   ],
+   [
+    "NET-DECOY-OT",
+    "Network",
+    "10.10.60.100/32",
+    "Kill-switch decoy"
+   ],
+   [
+    "DOM-PATCH-REPO",
+    "Domains",
+    "deb.debian.org",
+    "Patch repo (Domains object follows CDN IPs)"
+   ],
+   [
+    "DOM-CAMERA-CLOUD / DOM-PRINTER-CLOUD",
+    "Domains",
+    "verkada.com, *.verkada.com / hpsmart.com, *.hpsmart.com, hpeprint.com, *.hpeprint.com",
+    "Vendor cloud per device type (Domains objects follow the vendor's IPs)"
+   ],
+   [
+    "SVC-MODBUS / SVC-OPCUA / SVC-JETDIRECT",
+    "Port",
+    "tcp 502 / 4840 / 9100",
+    "Industrial protocols"
+   ],
+   [
+    "SVC-REMOTE-ADMIN",
+    "Port",
+    "SSH, RDP, tcp 445",
+    "Kill-switch tiers"
+   ],
+   [
+    "PORT-LEGACY-LATERAL",
+    "Port",
+    "445, 139, 137-138, 135, 5355, Telnet, FTP, 69",
+    "Global lateral block"
+   ],
+   [
+    "vbztbranch-domains",
+    "Domains",
+    "*.vbztbranch.us",
+    "Guest DNS reject"
+   ],
+   [
+    "Zoom-Required-IPs / -FQDNs",
+    "Network",
+    "synced from Zoom (ztb-zoom-sync)",
+    "Direct breakout"
+   ],
+   [
+    "core2core1",
+    "Network",
+    "10.0.110/24, 10.10.80/24, 10.20.80/24, 10.20.90/24, 10.20.60/24",
+    "BGP export list ZTB-DC-01 -> core"
+   ],
+   [
+    "RT SPOKE SUBNETS / DC RT SUBNETS",
+    "Network",
+    "10.10.80, 10.20.80, 10.20.90 / 10.0.110, 10.0.120",
+    "Routed-tunnel prefixes"
+   ]
+  ]
+ },
+ "ha": {
+  "cols": [
+   "Site",
+   "Template",
+   "Appliances",
+   "HA mode",
+   "State",
+   "Notes"
+  ],
+  "rows": [
+   [
+    "SFO",
+    "VBzt600-enhanced-ha-default",
+    "sfo-gw-01 (.181), sfo-gw-02 (.186) - physical ZT 600",
+    "Enhanced HA",
+    "Active / Standby on 8.3.0",
+    "Flapping fixed by removing Asset Manager from tracked services (no LAN cabled). Failover test needs a LAN on ge2."
+   ],
+   [
+    "STL01",
+    "VB ZT 600 Standalone Local DHCP Server",
+    "stl01-gw-st",
+    "Standalone",
+    "Online 8.3.0",
+    "Single appliance; ZTB is the DHCP server"
+   ],
+   [
+    "ZTB-US-DAL",
+    "vm-standalone-default-VB",
+    "ztb-us-dal-dallas02-gw-st (VM)",
+    "Standalone",
+    "Online 8.3.0",
+    "Mixed DHCP server + relay"
+   ],
+   [
+    "ZTB-DC-01",
+    "vm-standalone-default-VB",
+    "ztb-us-dc-datacenter01-gw-st (VM)",
+    "Standalone",
+    "Online 8.3.0",
+    "BGP to DC1 core (AS 65002 <-> 65001) and to the routed-tunnel hub (65003)"
+   ],
+   [
+    "DC hub",
+    "-",
+    "dc-ztb-hub-rt",
+    "Single hub",
+    "Online",
+    "Hub for routed tunnels (hub-and-spoke). A second hub in a cloud region is the redundancy step."
+   ],
+   [
+    "NYC",
+    "VB ZT 600 Standalone Local DHCP Server",
+    "nyc-gw-st",
+    "Planned: Enhanced HA",
+    "Pending activation",
+    "Not yet activated"
+   ]
+  ]
+ }
+}

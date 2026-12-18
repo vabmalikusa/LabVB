@@ -1,0 +1,8 @@
+ctid,hostname,vlan,ip,mac,purdue,role,line,tags,existing,notes
+301,dal-web01,20,10.20.20.100,,L4,IT-USER,,PURDUE-L4;IT-USER,yes,Existing Dallas web/IT host (VLAN 20 relay DHCP): gets plantsim IT services only
+501,dal-scada-01,30,,BC:24:11:5B:1E:01,L3,SCADA,,PURDUE-L3;SCADA,,VLAN 30 ZTB DHCP server (/32): polls Line 1 PLCs on Modbus 502; OPC UA sim 4840
+502,dal-ews-01,30,,BC:24:11:5B:1E:02,L3,ENGWS,,PURDUE-L3;ENGWS,,VLAN 30 ZTB DHCP server (/32): engineering workstation - SSH and Modbus into the cell
+511,dal-l1-plc-01,50,,BC:24:11:5B:3C:11,L1,PLC,1,PURDUE-L1;PLC-LINE1,,VLAN 50 ZTB DHCP reservation 10.20.50.210/28 (micro-subnet; gw .209)
+512,dal-l1-plc-02,50,,BC:24:11:5B:3C:12,L1,PLC,1,PURDUE-L1;PLC-LINE1,,VLAN 50 ZTB DHCP reservation 10.20.50.211/28 (micro-subnet; gw .209)
+513,dal-l1-hmi-01,50,,BC:24:11:5B:3C:13,L2,HMI,1,PURDUE-L2;HMI-LINE1,,VLAN 50 ZTB DHCP server (/32): polls Line 1 PLCs every 5 s
+531,dal-iot-cam-01,60,,BC:24:11:5B:32:31,IOT,CAMERA,,IOT;CAMERA,,VLAN 60 ZTB DHCP server (central relay had no 10.20.60.0 scope): stream page on 80; calls vendor cloud on 443

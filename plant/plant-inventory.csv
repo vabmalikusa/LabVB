@@ -1,0 +1,12 @@
+ctid,hostname,vlan,ip,mac,purdue,role,line,tags,existing,notes
+102,it-endpoint-stl-01,20,10.10.20.102,,L4,IT-USER,,PURDUE-L4;IT-USER,yes,Existing IT endpoint: gets plantsim services only
+401,stl-scada-01,30,10.10.30.100,BC:24:11:5A:1E:65,L3,SCADA,,PURDUE-L3;SCADA,,Polls every PLC on Modbus 502; serves OPC UA sim on 4840
+402,stl-hist-01,30,10.10.30.101,BC:24:11:5A:1E:66,L3,HISTORIAN,,PURDUE-L3;HISTORIAN,,Pulls from SCADA 4840; dashboard on 443
+403,stl-ews-01,30,10.10.30.102,BC:24:11:5A:1E:67,L3,ENGWS,,PURDUE-L3;ENGWS,,Engineering workstation: SSH and Modbus into the cell
+411,l1-plc-01,60,10.10.60.210,BC:24:11:5A:3C:6F,L1,PLC,1,PURDUE-L1;PLC-LINE1,,Line 1 filler PLC; static 10.10.60.210/28 in the VLAN 60 micro-subnet (gw 10.10.60.1 on-link)
+412,l1-plc-02,60,10.10.60.211,BC:24:11:5A:3C:70,L1,PLC,1,PURDUE-L1;PLC-LINE1,,Line 1 capper PLC; static 10.10.60.211/28 in the VLAN 60 micro-subnet (gw 10.10.60.1 on-link)
+413,l1-hmi-01,60,10.10.60.102,BC:24:11:5A:3C:71,L2,HMI,1,PURDUE-L2;HMI-LINE1,,Polls Line 1 PLCs every 5 s
+421,l2-plc-01,60,10.10.60.103,BC:24:11:5A:3C:79,L1,PLC,2,PURDUE-L1;PLC-LINE2,,Line 2 labeler PLC
+422,l2-hmi-01,60,10.10.60.104,BC:24:11:5A:3C:7A,L2,HMI,2,PURDUE-L2;HMI-LINE2,,Polls Line 2 PLC every 5 s
+431,iot-cam-01,50,10.10.50.101,BC:24:11:5A:32:83,IOT,CAMERA,,IOT;CAMERA,,Camera: stream page on 80; calls its vendor cloud on 443
+432,iot-printer-01,50,10.10.50.102,BC:24:11:5A:32:84,IOT,PRINTER,,IOT;PRINTER,,Label printer: JetDirect on 9100

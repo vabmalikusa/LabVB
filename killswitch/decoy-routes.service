@@ -1,0 +1,10 @@
+[Unit]
+Description=Decoy routing (OT on eth0, guard on eth1)
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /usr/local/sbin/decoy-routes.sh
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target

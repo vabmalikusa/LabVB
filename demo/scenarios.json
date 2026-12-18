@@ -1,0 +1,6162 @@
+{
+ "title": "Zero Trust Branch - live lab demo",
+ "nodes": {
+  "pve": "local",
+  "dal": "root@192.168.1.45",
+  "dc1": "root@192.168.1.20"
+ },
+ "hosts": {
+  "it-endpoint-stl-01": {
+   "node": "pve",
+   "ct": 102,
+   "site": "STL01",
+   "vlan": 20,
+   "role": "IT user (L4)",
+   "icon": "laptop",
+   "pos": [
+    70,
+    300
+   ],
+   "purdue": "L4",
+   "mode": "ZTB DHCP /32",
+   "ztb_tags": "it-user, criticality:low, purdue:l4, site:stl",
+   "groups": "NET-IT-VLAN20, GRP-IT-USERS*",
+   "note": "Existing IT endpoint"
+  },
+  "stl-scada-01": {
+   "node": "pve",
+   "ct": 401,
+   "site": "STL01",
+   "vlan": 30,
+   "role": "SCADA",
+   "icon": "server",
+   "pos": [
+    70,
+    395
+   ],
+   "purdue": "L3",
+   "mode": "ZTB DHCP /32",
+   "ztb_tags": "scada, criticality:high, purdue:l3, type:scada",
+   "groups": "GRP-SCADA, NET-OT-ALL, NET-OT-VLAN30",
+   "note": "Polls every PLC on Modbus 502; OPC UA 4840"
+  },
+  "stl-hist-01": {
+   "node": "pve",
+   "ct": 402,
+   "site": "STL01",
+   "vlan": 30,
+   "role": "Historian",
+   "icon": "server",
+   "pos": [
+    150,
+    395
+   ],
+   "purdue": "L3",
+   "mode": "ZTB DHCP /32",
+   "ztb_tags": "historian, criticality:medium, purdue:l3",
+   "groups": "GRP-HISTORIAN",
+   "note": "Pulls from SCADA 4840; dashboard 443"
+  },
+  "stl-ews-01": {
+   "node": "pve",
+   "ct": 403,
+   "site": "STL01",
+   "vlan": 30,
+   "role": "Engineering WS",
+   "icon": "workstation",
+   "pos": [
+    230,
+    395
+   ],
+   "purdue": "L3",
+   "mode": "ZTB DHCP /32",
+   "ztb_tags": "engws, criticality:high, purdue:l3",
+   "groups": "GRP-ENGWS",
+   "note": "SSH + Modbus into the cell"
+  },
+  "stl-guest-01": {
+   "node": "pve",
+   "ct": 240,
+   "site": "STL01",
+   "vlan": 40,
+   "role": "Guest Wi-Fi client",
+   "icon": "laptop",
+   "pos": [
+    330,
+    300
+   ],
+   "purdue": "L5",
+   "mode": "ZTB DHCP /32 (Guest Zone)",
+   "ztb_tags": "guest, criticality:none, purdue:l5, zone:guest",
+   "groups": "Guest Zone, GRP-GUEST*",
+   "note": "Guest VLAN 40"
+  },
+  "iot-cam-01": {
+   "node": "pve",
+   "ct": 431,
+   "site": "STL01",
+   "vlan": 50,
+   "role": "IP camera",
+   "icon": "camera",
+   "pos": [
+    330,
+    395
+   ],
+   "purdue": "IoT",
+   "mode": "ZTB DHCP /32",
+   "ztb_tags": "camera, criticality:medium, purdue:iot",
+   "groups": "GRP-CAMERA, NET-IOT",
+   "note": "Stream on 80; vendor cloud 443"
+  },
+  "iot-printer-01": {
+   "node": "pve",
+   "ct": 432,
+   "site": "STL01",
+   "vlan": 50,
+   "role": "Label printer",
+   "icon": "printer",
+   "pos": [
+    410,
+    395
+   ],
+   "purdue": "IoT",
+   "mode": "ZTB DHCP /32",
+   "ztb_tags": "printer, criticality:low, purdue:iot",
+   "groups": "GRP-PRINTER, NET-IOT",
+   "note": "JetDirect 9100"
+  },
+  "l1-hmi-01": {
+   "node": "pve",
+   "ct": 413,
+   "site": "STL01",
+   "vlan": 60,
+   "role": "Line 1 HMI",
+   "icon": "hmi",
+   "pos": [
+    70,
+    495
+   ],
+   "purdue": "L2",
+   "mode": "ZTB DHCP /32",
+   "ztb_tags": "hmi-line1, purdue:l2, line:1, type:hmi",
+   "groups": "GRP-HMI-LINE1, GRP-HMI-ALL",
+   "note": "Polls Line 1 PLCs every 5 s"
+  },
+  "l1-plc-01": {
+   "node": "pve",
+   "ct": 411,
+   "site": "STL01",
+   "vlan": 60,
+   "role": "Line 1 filler PLC",
+   "icon": "plc",
+   "pos": [
+    160,
+    495
+   ],
+   "purdue": "L1",
+   "mode": "Static /28 micro-subnet",
+   "ztb_tags": "plc-line1, purdue:l1, line:1, type:plc",
+   "groups": "GRP-PLC-LINE1, GRP-PLC-ALL",
+   "note": "10.10.60.210/28, gw .1 on-link"
+  },
+  "l1-plc-02": {
+   "node": "pve",
+   "ct": 412,
+   "site": "STL01",
+   "vlan": 60,
+   "role": "Line 1 capper PLC",
+   "icon": "plc",
+   "pos": [
+    235,
+    495
+   ],
+   "purdue": "L1",
+   "mode": "Static /28 micro-subnet",
+   "ztb_tags": "plc-line1, purdue:l1, line:1, type:plc",
+   "groups": "GRP-PLC-LINE1, GRP-PLC-ALL",
+   "note": "10.10.60.211/28"
+  },
+  "l2-hmi-01": {
+   "node": "pve",
+   "ct": 422,
+   "site": "STL01",
+   "vlan": 60,
+   "role": "Line 2 HMI",
+   "icon": "hmi",
+   "pos": [
+    330,
+    495
+   ],
+   "purdue": "L2",
+   "mode": "ZTB DHCP /32",
+   "ztb_tags": "hmi-line2, purdue:l2, line:2, type:hmi",
+   "groups": "GRP-HMI-LINE2, GRP-HMI-ALL",
+   "note": "Polls Line 2 PLC"
+  },
+  "l2-plc-01": {
+   "node": "pve",
+   "ct": 421,
+   "site": "STL01",
+   "vlan": 60,
+   "role": "Line 2 labeler PLC",
+   "icon": "plc",
+   "pos": [
+    410,
+    495
+   ],
+   "purdue": "L1",
+   "mode": "ZTB DHCP /32",
+   "ztb_tags": "plc-line2, purdue:l1, line:2, type:plc",
+   "groups": "GRP-PLC-LINE2, GRP-PLC-ALL",
+   "note": ""
+  },
+  "ot-decoy-01": {
+   "node": "pve",
+   "ct": 440,
+   "site": "STL01",
+   "vlan": 60,
+   "role": "OT decoy (trap)",
+   "icon": "decoy",
+   "pos": [
+    490,
+    495
+   ],
+   "purdue": "L2",
+   "mode": "Static /32",
+   "ztb_tags": "decoy, honeypot, criticality:high, purdue:l2",
+   "groups": "NET-DECOY-OT, GRP-DECOY*",
+   "note": "Any touch trips the kill switch"
+  },
+  "stl-rt-lxc01": {
+   "node": "pve",
+   "ct": 101,
+   "site": "STL01",
+   "vlan": 80,
+   "role": "Legacy MES + paging gateway (RT-LEGACY)",
+   "icon": "server",
+   "pos": [
+    490,
+    300
+   ],
+   "purdue": "L3",
+   "mode": "ZTB DHCP /24",
+   "ztb_tags": "mes, legacy, criticality:high, purdue:l3, rt:legacy",
+   "groups": "RT SPOKE SUBNETS, GRP-MES-LEGACY*",
+   "note": "VLAN 80 RT-LEGACY: only VLAN in the routed tunnel; talks by IP to DC VLAN 110 (legacy app) and 120 (voice)"
+  },
+  "dal-web01": {
+   "node": "dal",
+   "ct": 301,
+   "site": "DAL",
+   "vlan": 20,
+   "role": "Web/IT host",
+   "icon": "server",
+   "pos": [
+    1110,
+    300
+   ],
+   "purdue": "L4",
+   "mode": "Relay to DC1 Windows DHCP, /32",
+   "ztb_tags": "dal-web, criticality:medium, purdue:l4",
+   "groups": "GRP-DAL-WEB, NET-DAL-IT",
+   "note": "VLAN 20 relay"
+  },
+  "dal-iot-01": {
+   "node": "dal",
+   "ct": 311,
+   "site": "DAL",
+   "vlan": 20,
+   "role": "IoT sensor (lab)",
+   "icon": "sensor",
+   "pos": [
+    1190,
+    300
+   ],
+   "purdue": "IoT",
+   "mode": "Relay /32",
+   "ztb_tags": "Lab-IOT, lab-trusted, type:sensor, purdue:iot",
+   "groups": "GRP-DAL-IOT",
+   "note": "Eric-style IoT tags"
+  },
+  "dal-iot-04": {
+   "node": "dal",
+   "ct": 314,
+   "site": "DAL",
+   "vlan": 20,
+   "role": "IoT sensor (lab)",
+   "icon": "sensor",
+   "pos": [
+    1270,
+    300
+   ],
+   "purdue": "IoT",
+   "mode": "Relay /32",
+   "ztb_tags": "Lab-IOT, type:sensor, purdue:iot",
+   "groups": "GRP-DAL-IOT",
+   "note": ""
+  },
+  "dal-testrelay": {
+   "node": "dal",
+   "ct": 302,
+   "site": "DAL",
+   "vlan": 70,
+   "role": "Relay test host",
+   "icon": "laptop",
+   "pos": [
+    1350,
+    300
+   ],
+   "purdue": "L4",
+   "mode": "Relay to DC1 Windows DHCP, /32",
+   "ztb_tags": "it-user, relay-test, criticality:low, purdue:l4",
+   "groups": "GRP-DAL-IT-USERS*",
+   "note": "VLAN 70 relay"
+  },
+  "dal-jump": {
+   "node": "dal",
+   "ct": 107,
+   "site": "DAL",
+   "vlan": 90,
+   "role": "Jump host (TestVMRT)",
+   "icon": "workstation",
+   "pos": [
+    1450,
+    300
+   ],
+   "purdue": "L3.5",
+   "mode": "Static /24",
+   "ztb_tags": "jump-host, criticality:high, purdue:l3.5, rt:shared",
+   "groups": "GRP-DAL-JUMP",
+   "note": "VLAN 90 shared on routed tunnel"
+  },
+  "dal-scada-01": {
+   "node": "dal",
+   "ct": 501,
+   "site": "DAL",
+   "vlan": 30,
+   "role": "SCADA",
+   "icon": "server",
+   "pos": [
+    1110,
+    395
+   ],
+   "purdue": "L3",
+   "mode": "ZTB DHCP server /32",
+   "ztb_tags": "dal-scada, type:scada, criticality:high, purdue:l3",
+   "groups": "GRP-DAL-SCADA, NET-DAL-OT",
+   "note": ""
+  },
+  "dal-ews-01": {
+   "node": "dal",
+   "ct": 502,
+   "site": "DAL",
+   "vlan": 30,
+   "role": "Engineering WS",
+   "icon": "workstation",
+   "pos": [
+    1190,
+    395
+   ],
+   "purdue": "L3",
+   "mode": "ZTB DHCP server /32",
+   "ztb_tags": "dal-engws, type:engws, criticality:high, purdue:l3",
+   "groups": "GRP-DAL-ENGWS",
+   "note": ""
+  },
+  "dal-iot-cam-01": {
+   "node": "dal",
+   "ct": 531,
+   "site": "DAL",
+   "vlan": 60,
+   "role": "IP camera",
+   "icon": "camera",
+   "pos": [
+    1450,
+    395
+   ],
+   "purdue": "IoT",
+   "mode": "ZTB DHCP server /32",
+   "ztb_tags": "dal-camera, type:camera, criticality:medium, purdue:iot",
+   "groups": "GRP-DAL-CAMERA, NET-DAL-IOT",
+   "note": ""
+  },
+  "dal-l1-hmi-01": {
+   "node": "dal",
+   "ct": 513,
+   "site": "DAL",
+   "vlan": 50,
+   "role": "Line 1 HMI",
+   "icon": "hmi",
+   "pos": [
+    1110,
+    495
+   ],
+   "purdue": "L2",
+   "mode": "ZTB DHCP server /32",
+   "ztb_tags": "dal-hmi-line1, type:hmi, line:1, purdue:l2",
+   "groups": "GRP-DAL-HMI-LINE1",
+   "note": ""
+  },
+  "dal-l1-plc-01": {
+   "node": "dal",
+   "ct": 511,
+   "site": "DAL",
+   "vlan": 50,
+   "role": "Line 1 PLC",
+   "icon": "plc",
+   "pos": [
+    1230,
+    495
+   ],
+   "purdue": "L1",
+   "mode": "DHCP reservation in /28 micro-subnet",
+   "ztb_tags": "dal-plc-line1, type:plc, line:1, purdue:l1",
+   "groups": "GRP-DAL-PLC-LINE1",
+   "note": "10.20.50.210/28, gw .209 from ZTB"
+  },
+  "dal-l1-plc-02": {
+   "node": "dal",
+   "ct": 512,
+   "site": "DAL",
+   "vlan": 50,
+   "role": "Line 1 PLC",
+   "icon": "plc",
+   "pos": [
+    1310,
+    495
+   ],
+   "purdue": "L1",
+   "mode": "DHCP reservation in /28 micro-subnet",
+   "ztb_tags": "dal-plc-line1, type:plc, line:1, purdue:l1",
+   "groups": "GRP-DAL-PLC-LINE1",
+   "note": "10.20.50.211/28"
+  },
+  "dc1-web": {
+   "node": "dc1",
+   "site": "DC1",
+   "vlan": 100,
+   "role": "Web app (ZPA app segment)",
+   "icon": "server",
+   "pos": [
+    660,
+    578
+   ],
+   "purdue": "L4",
+   "mode": "",
+   "ztb_tags": "dc-app, zpa:app-segment, criticality:high, purdue:l4",
+   "groups": "NET-DC-SERVERS*, ZPA: dc1-web segment",
+   "note": "dc1-web.vbztbranch.us",
+   "ip": "10.0.100.101",
+   "ct": 0
+  },
+  "dc1-dns": {
+   "node": "dc1",
+   "site": "DC1",
+   "vlan": 100,
+   "role": "Windows DNS/DHCP",
+   "icon": "server",
+   "pos": [
+    760,
+    578
+   ],
+   "purdue": "L4",
+   "mode": "",
+   "ztb_tags": "dc-infra, dns, dhcp, criticality:high, purdue:l4",
+   "groups": "NET-DC-SERVERS*",
+   "note": "dc1-dns, VM 202",
+   "ip": "10.0.100.100",
+   "ct": 0
+  },
+  "dc1-rt-110": {
+   "node": "dc1",
+   "site": "DC1",
+   "vlan": 110,
+   "role": "Legacy app server (VLAN 110)",
+   "icon": "server",
+   "pos": [
+    865,
+    578
+   ],
+   "purdue": "L4",
+   "mode": "",
+   "ztb_tags": "dc-legacy-app, rt:legacy, criticality:high, purdue:l4",
+   "groups": "NET-DC-RT-110*",
+   "note": "Fixed-IP legacy app (data port 5201, SFTP 22); no FQDN, calls branch back by IP",
+   "ip": "10.0.110.50",
+   "ct": 0
+  },
+  "dc1-voice-120": {
+   "node": "dc1",
+   "site": "DC1",
+   "vlan": 120,
+   "role": "Voice / paging server (VLAN 120)",
+   "icon": "phone",
+   "pos": [
+    965,
+    578
+   ],
+   "purdue": "L4",
+   "mode": "",
+   "ztb_tags": "dc-voice, rt:voice, criticality:medium, purdue:l4",
+   "groups": "NET-DC-VOICE-120*",
+   "note": "SIP/RTP: dynamic UDP ports, server-initiated calls",
+   "ip": "10.0.120.10",
+   "ct": 0
+  },
+  "stl-phone-01": {
+   "node": "pve",
+   "ct": 433,
+   "site": "STL01",
+   "vlan": 70,
+   "role": "Desk phone (SIP)",
+   "icon": "phone",
+   "pos": [
+    490,
+    395
+   ],
+   "purdue": "L4",
+   "mode": "ZTB DHCP /32",
+   "ztb_tags": "voip-phone, criticality:medium, purdue:l4",
+   "groups": "NET-STL-VOICE, GRP-VOICE*",
+   "note": "Registers to the DC call manager over the routed tunnel"
+  },
+  "dc1-print": {
+   "node": "dc1",
+   "ct": 230,
+   "site": "DC1",
+   "vlan": 110,
+   "role": "Print server (IPP 631)",
+   "icon": "printer",
+   "pos": [
+    705,
+    505
+   ],
+   "purdue": "L4",
+   "mode": "",
+   "ztb_tags": "dc-print, rt:legacy, criticality:medium, purdue:l4",
+   "groups": "NET-DC-RT-110*",
+   "note": "print.vbztbranch.us; pushes jobs to branch printers on 9100",
+   "ip": "10.0.110.60"
+  },
+  "dc1-nvr": {
+   "node": "dc1",
+   "ct": 231,
+   "site": "DC1",
+   "vlan": 110,
+   "role": "Video recorder (NVR)",
+   "icon": "camera",
+   "pos": [
+    790,
+    505
+   ],
+   "purdue": "L4",
+   "mode": "",
+   "ztb_tags": "dc-nvr, rt:legacy, criticality:medium, purdue:l4",
+   "groups": "NET-DC-RT-110*",
+   "note": "Branch cameras push RTSP 554 over the routed tunnel",
+   "ip": "10.0.110.70"
+  },
+  "dc1-callmgr": {
+   "node": "dc1",
+   "ct": 232,
+   "site": "DC1",
+   "vlan": 110,
+   "role": "Call manager (SIP)",
+   "icon": "phone",
+   "pos": [
+    875,
+    505
+   ],
+   "purdue": "L4",
+   "mode": "",
+   "ztb_tags": "dc-callmgr, rt:voice, criticality:high, purdue:l4",
+   "groups": "NET-DC-RT-110*",
+   "note": "SIP 5060 UDP/TCP",
+   "ip": "10.0.110.80"
+  },
+  "dc1-apps": {
+   "node": "dc1",
+   "ct": 233,
+   "site": "DC1",
+   "vlan": 100,
+   "role": "HR + Finance portals",
+   "icon": "server",
+   "pos": [
+    960,
+    505
+   ],
+   "purdue": "L4",
+   "mode": "",
+   "ztb_tags": "dc-app, zpa:app-segment, criticality:high, purdue:l4",
+   "groups": "NET-DC-SERVERS*, ZPA: hr/finance segments",
+   "note": "hr / finance.vbztbranch.us, ZPA app segments",
+   "ip": "10.0.100.110"
+  },
+  "ot-rogue-01": {
+   "node": "pve",
+   "ct": 441,
+   "site": "STL01",
+   "vlan": 60,
+   "role": "Unknown device (MAC not trusted)",
+   "icon": "laptop",
+   "pos": null,
+   "purdue": "L2?",
+   "mode": "ZTB DHCP /32",
+   "ztb_tags": "untrusted-mac, unknown, criticality:none",
+   "groups": "none - dropped by NAC-UNTRUSTED-MAC-DROP",
+   "note": "MAC BC:24:11:29:25:D9 - not on the Trusted MAC list"
+  },
+  "sfo-client-01": {
+   "node": "pve",
+   "ct": 451,
+   "site": "SFO",
+   "vlan": 100,
+   "role": "Branch user (SFO)",
+   "icon": "laptop",
+   "pos": null,
+   "purdue": "L4",
+   "mode": "ZTB DHCP (ClientVLAN 100)",
+   "ztb_tags": "it-user, site:sfo, criticality:low, purdue:l4",
+   "groups": "NET-SFO-CLIENTVLAN*, GRP-IT-USERS*",
+   "note": "Behind the SFO Enhanced HA pair"
+  },
+  "sfo-client-02": {
+   "node": "pve",
+   "ct": 452,
+   "site": "SFO",
+   "vlan": 100,
+   "role": "Branch POS / kiosk (SFO)",
+   "icon": "workstation",
+   "pos": null,
+   "purdue": "L4",
+   "mode": "ZTB DHCP (ClientVLAN 100)",
+   "ztb_tags": "pos, site:sfo, criticality:medium, purdue:l4",
+   "groups": "NET-SFO-CLIENTVLAN*, GRP-SFO-POS*",
+   "note": "Behind the SFO Enhanced HA pair"
+  }
+ },
+ "scenarios": [
+  {
+   "id": "stl",
+   "title": "Plant floor microsegmentation - St. Louis",
+   "site": "STL01",
+   "pitch": "A bottling plant on one ZTB. Every device is a /32 (or a /28 cell), so even devices on the same VLAN can only talk through the ZTB. Policy is written with tag-based groups (type:plc, line:1, purdue:l3), not IP lists.",
+   "tests": [
+    {
+     "id": "T01",
+     "from": "l1-hmi-01",
+     "to": "l1-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-HMI1-PLC1",
+     "story": "Line 1 HMI reads its own PLCs over Modbus",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "PLANT-HMI1-PLC1"
+      ],
+      "yellow": [
+       "PLANT-HMI1-PLC1"
+      ],
+      "orange": [
+       "PLANT-HMI1-PLC1"
+      ],
+      "red": [
+       "KS-RED-PLANT-LOCKDOWN"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "PLANT-HMI1-PLC1"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T03",
+     "from": "l2-hmi-01",
+     "to": "l2-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-HMI2-PLC2",
+     "story": "Line 2 HMI reads its own PLC",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "chain": [
+      [
+       "Security",
+       "PLANT-HMI2-PLC2"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T08",
+     "from": "stl-scada-01",
+     "to": "l1-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-SCADA-PLC",
+     "story": "SCADA (L3) polls Line 1 PLCs",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "PLANT-SCADA-PLC"
+      ],
+      "yellow": [
+       "PLANT-SCADA-PLC"
+      ],
+      "orange": [
+       "PLANT-SCADA-PLC"
+      ],
+      "red": [
+       "KS-RED-PLANT-LOCKDOWN"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "PLANT-SCADA-PLC"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T09",
+     "from": "stl-scada-01",
+     "to": "l2-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-SCADA-PLC",
+     "story": "SCADA (L3) polls Line 2 PLCs",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "chain": [
+      [
+       "Security",
+       "PLANT-SCADA-PLC"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T13",
+     "from": "stl-ews-01",
+     "to": "l1-plc-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-EWS-PLC-SSH / -MODBUS / EWS-HMI-SSH",
+     "story": "Engineering workstation can SSH (program) a PLC",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "ks": {
+      "yellow": "BLOCK",
+      "orange": "BLOCK",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "PLANT-EWS-PLC-SSH / -MODBUS / EWS-HMI-SSH"
+      ],
+      "yellow": [
+       "KS-YELLOW-BLOCK-REMOTE-ADMIN"
+      ],
+      "orange": [
+       "KS-ORANGE-BLOCK-REMOTE-ADMIN"
+      ],
+      "red": [
+       "KS-RED-PLANT-LOCKDOWN"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "PLANT-EWS-PLC-SSH / -MODBUS / EWS-HMI-SSH"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T14",
+     "from": "stl-ews-01",
+     "to": "l2-hmi-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-EWS-PLC-SSH / -MODBUS / EWS-HMI-SSH",
+     "story": "Engineering workstation can SSH an HMI",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "chain": [
+      [
+       "Security",
+       "PLANT-EWS-PLC-SSH / -MODBUS / EWS-HMI-SSH"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T15",
+     "from": "stl-ews-01",
+     "to": "l1-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-EWS-PLC-SSH / -MODBUS / EWS-HMI-SSH",
+     "story": "Engineering workstation can read a PLC",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "chain": [
+      [
+       "Security",
+       "PLANT-EWS-PLC-SSH / -MODBUS / EWS-HMI-SSH"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T02",
+     "from": "l1-hmi-01",
+     "to": "l2-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-EW-DROP",
+     "story": "Line 1 HMI cannot touch Line 2 even on the same VLAN",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32)",
+     "chain": [
+      [
+       "Security",
+       "PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T04",
+     "from": "l1-hmi-01",
+     "to": "l1-plc-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-EW-DROP",
+     "story": "The HMI gets Modbus only - no SSH to the PLC",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32)",
+     "chain": [
+      [
+       "Security",
+       "PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T05",
+     "from": "l1-plc-01",
+     "to": "l1-hmi-01",
+     "port": "80",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-EW-DROP",
+     "story": "A PLC cannot start sessions toward the HMI",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32)",
+     "chain": [
+      [
+       "Security",
+       "PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T06",
+     "from": "l1-plc-01",
+     "to": "l2-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-EW-DROP",
+     "story": "PLC to PLC across lines is blocked",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32)",
+     "chain": [
+      [
+       "Security",
+       "PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T10",
+     "from": "stl-scada-01",
+     "to": "l1-plc-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-EW-DROP",
+     "story": "SCADA gets Modbus only",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32)",
+     "chain": [
+      [
+       "Security",
+       "PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T12",
+     "from": "stl-hist-01",
+     "to": "stl-ews-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-EW-DROP",
+     "story": "L3 servers are isolated from each other",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32)",
+     "chain": [
+      [
+       "Security",
+       "PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T27",
+     "from": "l1-plc-01",
+     "to": "stl-scada-01",
+     "port": "4840",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-EW-DROP",
+     "story": "A PLC cannot call up into L3",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32)",
+     "chain": [
+      [
+       "Security",
+       "PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T07",
+     "from": "l1-plc-01",
+     "to": "l1-plc-02",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "/28 micro-subnet (L2, never reaches ZTB)",
+     "story": "PLC to PLC inside the Line 1 /28 micro-subnet talks at L2 (never reaches the ZTB)",
+     "policy": "Security",
+     "group": "Micro-subnet /28 (cell peers)",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "ALLOW"
+     },
+     "ks_rule": {
+      "green": [
+       "/28 micro-subnet (L2, never reaches ZTB)"
+      ],
+      "yellow": [
+       "/28 micro-subnet (L2, never reaches ZTB)"
+      ],
+      "orange": [
+       "/28 micro-subnet (L2, never reaches ZTB)"
+      ],
+      "red": [
+       "/28 micro-subnet (L2, never reaches ZTB)"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "/28 micro-subnet (L2, never reaches ZTB)"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T11",
+     "from": "stl-hist-01",
+     "to": "stl-scada-01",
+     "port": "4840",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-HIST-SCADA",
+     "story": "Historian pulls from SCADA over OPC UA",
+     "policy": "Security",
+     "group": "IT <-> OT boundary",
+     "chain": [
+      [
+       "Security",
+       "PLANT-HIST-SCADA"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T16",
+     "from": "it-endpoint-stl-01",
+     "to": "stl-hist-01",
+     "port": "443",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-IT-HIST",
+     "story": "IT (L4) sees the historian dashboard - the only IT to OT flow",
+     "policy": "Security",
+     "group": "IT <-> OT boundary",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "BLOCK",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "PLANT-IT-HIST"
+      ],
+      "yellow": [
+       "PLANT-IT-HIST"
+      ],
+      "orange": [
+       "KS-ORANGE-ISOLATE-IT-FROM-OT"
+      ],
+      "red": [
+       "KS-RED-PLANT-LOCKDOWN"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "PLANT-IT-HIST"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T17",
+     "from": "it-endpoint-stl-01",
+     "to": "stl-scada-01",
+     "port": "4840",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-IT-TO-OT-DROP",
+     "story": "IT cannot reach SCADA",
+     "policy": "Security",
+     "group": "IT <-> OT boundary",
+     "chain": [
+      [
+       "Security",
+       "PLANT-IT-TO-OT-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T18",
+     "from": "it-endpoint-stl-01",
+     "to": "l1-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-IT-TO-OT-DROP",
+     "story": "IT cannot reach a PLC (L4 to L1)",
+     "policy": "Security",
+     "group": "IT <-> OT boundary",
+     "chain": [
+      [
+       "Security",
+       "PLANT-IT-TO-OT-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T28",
+     "from": "stl-scada-01",
+     "to": "it-endpoint-stl-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-TO-IT-DROP",
+     "story": "OT cannot reach IT",
+     "policy": "Security",
+     "group": "IT <-> OT boundary",
+     "chain": [
+      [
+       "Security",
+       "PLANT-OT-TO-IT-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T19",
+     "from": "it-endpoint-stl-01",
+     "to": "iot-printer-01",
+     "port": "9100",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-IT-PRINTER",
+     "story": "IT can print to the label printer",
+     "policy": "Security",
+     "group": "IoT devices",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "PLANT-IT-PRINTER"
+      ],
+      "yellow": [
+       "PLANT-IT-PRINTER"
+      ],
+      "orange": [
+       "PLANT-IT-PRINTER"
+      ],
+      "red": [
+       "KS-RED-PLANT-LOCKDOWN"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "PLANT-IT-PRINTER"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T20",
+     "from": "it-endpoint-stl-01",
+     "to": "iot-cam-01",
+     "port": "80",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-IT-TO-IOT-DROP",
+     "story": "IT cannot browse the camera",
+     "policy": "Security",
+     "group": "IoT devices",
+     "chain": [
+      [
+       "Security",
+       "PLANT-IT-TO-IOT-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T21",
+     "from": "iot-cam-01",
+     "to": "https://www.verkada.com/",
+     "port": "443",
+     "kind": "https",
+     "expect": "ALLOW",
+     "rule": "PLANT-CAM-CLOUD",
+     "story": "Camera reaches its vendor cloud (Verkada) and nothing else",
+     "policy": "Security",
+     "group": "IoT devices",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "PLANT-CAM-CLOUD"
+      ],
+      "yellow": [
+       "PLANT-CAM-CLOUD"
+      ],
+      "orange": [
+       "PLANT-CAM-CLOUD"
+      ],
+      "red": [
+       "KS-RED-PLANT-LOCKDOWN"
+      ]
+     },
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "PLANT-CAM-CLOUD"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "Default allow"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "T22",
+     "from": "iot-cam-01",
+     "to": "it-endpoint-stl-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-IOT-TO-PRIV-DROP",
+     "story": "A camera cannot reach anything internal",
+     "policy": "Security",
+     "group": "IoT devices",
+     "chain": [
+      [
+       "Security",
+       "PLANT-IOT-TO-PRIV-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T23",
+     "from": "iot-printer-01",
+     "to": "https://www.example.com/",
+     "port": "443",
+     "kind": "https",
+     "expect": "BLOCK",
+     "rule": "PLANT-IOT-NO-INET",
+     "story": "The printer cannot browse the internet (only its vendor cloud, see Internet & AI)",
+     "policy": "Security",
+     "group": "IoT devices",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "PLANT-IOT-NO-INET"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T24",
+     "from": "l1-plc-01",
+     "to": "https://www.example.com/",
+     "port": "443",
+     "kind": "https",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-NO-INET",
+     "story": "PLCs have no internet",
+     "policy": "Security",
+     "group": "Internet egress from the plant",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "PLANT-OT-NO-INET"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T25",
+     "from": "stl-hist-01",
+     "to": "https://www.example.com/",
+     "port": "443",
+     "kind": "https",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-NO-INET",
+     "story": "L3 servers have no general internet",
+     "policy": "Security",
+     "group": "Internet egress from the plant",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "PLANT-OT-NO-INET"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "T26",
+     "from": "stl-hist-01",
+     "to": "https://deb.debian.org/",
+     "port": "443",
+     "kind": "https",
+     "expect": "ALLOW",
+     "rule": "PLANT-L3-PATCH-DOMAIN",
+     "story": "L3 servers reach only the patch repository (optional FQDN rule 14)",
+     "policy": "Security",
+     "group": "Internet egress from the plant",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "PLANT-L3-PATCH-DOMAIN"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "Default allow"
+      ]
+     ],
+     "via": "ZIA"
+    }
+   ]
+  },
+  {
+   "id": "dal",
+   "title": "Plant floor microsegmentation - Dallas (DHCP-driven)",
+   "site": "DAL",
+   "pitch": "Same plant design, but the devices are plain DHCP clients. The ZTB itself hands out the /32 and the /28 micro-subnet (via reservation and a gateway inside the /28), so nothing is configured on the device.",
+   "tests": [
+    {
+     "id": "P01",
+     "from": "dal-l1-hmi-01",
+     "to": "dal-l1-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "DAL-PLANT-HMI1-PLC1",
+     "story": "Line 1 HMI reads PLC 1 over Modbus (/32 to /32 crosses the ZTB)",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "DAL-PLANT-HMI1-PLC1"
+      ],
+      "yellow": [
+       "DAL-PLANT-HMI1-PLC1"
+      ],
+      "orange": [
+       "DAL-PLANT-HMI1-PLC1"
+      ],
+      "red": [
+       "DAL-PLANT-KS-RED-LOCKDOWN",
+       "DAL-KS-RED-LOCKDOWN"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-HMI1-PLC1"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P02",
+     "from": "dal-l1-hmi-01",
+     "to": "dal-l1-plc-02",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "DAL-PLANT-HMI1-PLC1",
+     "story": "Line 1 HMI reads PLC 2 over Modbus",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-HMI1-PLC1"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P06",
+     "from": "dal-scada-01",
+     "to": "dal-l1-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "DAL-PLANT-SCADA-PLC",
+     "story": "SCADA (L3 VLAN 30) polls a Line 1 PLC (VLAN 50)",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "DAL-PLANT-SCADA-PLC"
+      ],
+      "yellow": [
+       "DAL-PLANT-SCADA-PLC"
+      ],
+      "orange": [
+       "DAL-PLANT-SCADA-PLC"
+      ],
+      "red": [
+       "DAL-PLANT-KS-RED-LOCKDOWN",
+       "DAL-KS-RED-LOCKDOWN"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-SCADA-PLC"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P08",
+     "from": "dal-ews-01",
+     "to": "dal-l1-plc-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "DAL-PLANT-EWS-OT-SSH",
+     "story": "Engineering workstation can SSH (program) a PLC",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "ks": {
+      "yellow": "BLOCK",
+      "orange": "BLOCK",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "DAL-PLANT-EWS-OT-SSH"
+      ],
+      "yellow": [
+       "DAL-PLANT-KS-YELLOW-REMOTE-ADMIN",
+       "DAL-KS-YELLOW-BLOCK-REMOTE-ADMIN"
+      ],
+      "orange": [
+       "DAL-PLANT-KS-ORANGE-REMOTE-ADMIN"
+      ],
+      "red": [
+       "DAL-PLANT-KS-RED-LOCKDOWN",
+       "DAL-KS-RED-LOCKDOWN"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-EWS-OT-SSH"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P09",
+     "from": "dal-ews-01",
+     "to": "dal-l1-hmi-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "DAL-PLANT-EWS-OT-SSH",
+     "story": "Engineering workstation can SSH the HMI",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-EWS-OT-SSH"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P10",
+     "from": "dal-ews-01",
+     "to": "dal-l1-plc-02",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "DAL-PLANT-EWS-PLC-MODBUS",
+     "story": "Engineering workstation reads a PLC",
+     "policy": "Security",
+     "group": "Purdue: who may talk to a PLC",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "DAL-PLANT-EWS-PLC-MODBUS"
+      ],
+      "yellow": [
+       "DAL-PLANT-EWS-PLC-MODBUS"
+      ],
+      "orange": [
+       "DAL-PLANT-EWS-PLC-MODBUS"
+      ],
+      "red": [
+       "DAL-PLANT-KS-RED-LOCKDOWN",
+       "DAL-KS-RED-LOCKDOWN"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-EWS-PLC-MODBUS"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P03",
+     "from": "dal-l1-hmi-01",
+     "to": "dal-l1-plc-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-OT-EW-DROP",
+     "story": "The HMI gets Modbus only - no SSH to the PLC",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32 from ZTB DHCP)",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P04",
+     "from": "dal-l1-plc-01",
+     "to": "dal-l1-hmi-01",
+     "port": "80",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-OT-EW-DROP",
+     "story": "A PLC cannot start sessions toward the HMI (same VLAN - /32 forces it through the ZTB)",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32 from ZTB DHCP)",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P07",
+     "from": "dal-scada-01",
+     "to": "dal-l1-plc-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-OT-EW-DROP",
+     "story": "SCADA gets Modbus only",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32 from ZTB DHCP)",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P11",
+     "from": "dal-scada-01",
+     "to": "dal-ews-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-OT-EW-DROP",
+     "story": "L3 servers on the same VLAN 30 are isolated from each other (/32)",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32 from ZTB DHCP)",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P12",
+     "from": "dal-l1-plc-01",
+     "to": "dal-scada-01",
+     "port": "4840",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-OT-EW-DROP",
+     "story": "A PLC cannot call up into L3",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32 from ZTB DHCP)",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P21",
+     "from": "dal-l1-plc-02",
+     "to": "dal-l1-hmi-01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-OT-EW-DROP",
+     "story": "From the /28 the HMI (/32) is only reachable via gateway .209 - still enforced",
+     "policy": "Security",
+     "group": "Same VLAN, still isolated (/32 from ZTB DHCP)",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P05",
+     "from": "dal-l1-plc-01",
+     "to": "dal-l1-plc-02",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "MS28-L2",
+     "story": "PLC to PLC inside the /28 micro-subnet is L2 (BLOCK while both were /32)",
+     "policy": "Security",
+     "group": "Micro-subnet /28 (DHCP reservation)",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "ALLOW"
+     },
+     "ks_rule": {
+      "green": [
+       "MS28-L2"
+      ],
+      "yellow": [
+       "MS28-L2"
+      ],
+      "orange": [
+       "MS28-L2"
+      ],
+      "red": [
+       "MS28-L2"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "MS28-L2"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P13",
+     "from": "dal-web01",
+     "to": "dal-scada-01",
+     "port": "4840",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "DAL-PLANT-IT-SCADA-OPCUA",
+     "story": "The one IT to OT flow: IT reads SCADA over OPC UA",
+     "policy": "Security",
+     "group": "IT <-> OT boundary",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "BLOCK",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "DAL-PLANT-IT-SCADA-OPCUA"
+      ],
+      "yellow": [
+       "DAL-PLANT-IT-SCADA-OPCUA"
+      ],
+      "orange": [
+       "DAL-PLANT-KS-ORANGE-ISOLATE-IT"
+      ],
+      "red": [
+       "DAL-PLANT-KS-RED-LOCKDOWN",
+       "DAL-KS-RED-LOCKDOWN"
+      ]
+     },
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-IT-SCADA-OPCUA"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P14",
+     "from": "dal-web01",
+     "to": "dal-l1-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-IT-TO-OT-DROP",
+     "story": "IT cannot reach a PLC (L4 to L1)",
+     "policy": "Security",
+     "group": "IT <-> OT boundary",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-IT-TO-OT-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P15",
+     "from": "dal-scada-01",
+     "to": "dal-web01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-OT-TO-IT-DROP",
+     "story": "OT cannot reach IT",
+     "policy": "Security",
+     "group": "IT <-> OT boundary",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-OT-TO-IT-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P16",
+     "from": "dal-web01",
+     "to": "dal-iot-cam-01",
+     "port": "80",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-IT-TO-IOT-DROP",
+     "story": "IT cannot browse the camera",
+     "policy": "Security",
+     "group": "IoT camera",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-IT-TO-IOT-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P17",
+     "from": "dal-iot-cam-01",
+     "to": "https://www.example.com/",
+     "port": "443",
+     "kind": "https",
+     "expect": "ALLOW",
+     "rule": "DAL-PLANT-CAM-CLOUD",
+     "story": "Camera reaches its vendor cloud",
+     "policy": "Security",
+     "group": "IoT camera",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "DAL-PLANT-CAM-CLOUD"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "Default allow"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "P18",
+     "from": "dal-iot-cam-01",
+     "to": "dal-web01",
+     "port": "22",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-IOT-TO-PRIV-DROP",
+     "story": "A camera cannot reach anything internal",
+     "policy": "Security",
+     "group": "IoT camera",
+     "chain": [
+      [
+       "Security",
+       "DAL-PLANT-IOT-TO-PRIV-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P19",
+     "from": "dal-l1-plc-01",
+     "to": "https://www.example.com/",
+     "port": "443",
+     "kind": "https",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-OT-NO-INET",
+     "story": "PLCs have no internet",
+     "policy": "Security",
+     "group": "Internet egress from the plant",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "DAL-PLANT-OT-NO-INET"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "P20",
+     "from": "dal-scada-01",
+     "to": "https://www.example.com/",
+     "port": "443",
+     "kind": "https",
+     "expect": "BLOCK",
+     "rule": "DAL-PLANT-OT-NO-INET",
+     "story": "L3 servers have no internet",
+     "policy": "Security",
+     "group": "Internet egress from the plant",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "DAL-PLANT-OT-NO-INET"
+      ]
+     ],
+     "via": "Local"
+    }
+   ]
+  },
+  {
+   "id": "guest",
+   "title": "Guest Wi-Fi: internet only",
+   "site": "STL01",
+   "pitch": "Guest VLAN 40 sits in the Guest Zone. Template rules keyed on the zone allow internet only, DNS rejects internal names, and forwarding sends guests straight out the local WAN instead of through ZIA.",
+   "tests": [
+    {
+     "id": "G01",
+     "from": "stl-guest-01",
+     "to": "https://www.example.com/",
+     "port": 443,
+     "kind": "https",
+     "expect": "ALLOW",
+     "rule": "GUEST_Internet-ALLOW + fwd Guest-Direct-Internet",
+     "story": "Guest reaches the internet",
+     "policy": "Security",
+     "group": "Internet only",
+     "chain": [
+      [
+       "DNS",
+       "Guest_Public_DNS (WAN DNS)"
+      ],
+      [
+       "Security",
+       "GUEST_Internet-ALLOW"
+      ],
+      [
+       "Forwarding",
+       "Guest-Direct-Internet: local breakout"
+      ]
+     ],
+     "via": "Direct"
+    },
+    {
+     "id": "G02",
+     "from": "stl-guest-01",
+     "to": "ip.zscaler.com",
+     "port": 443,
+     "kind": "egress",
+     "expect": "DIRECT",
+     "rule": "fwd Guest-Direct-Internet (ge5, skip ZIA)",
+     "story": "Guest traffic breaks out locally - not through ZIA",
+     "policy": "Forwarding",
+     "group": "Internet only",
+     "chain": [
+      [
+       "DNS",
+       "Guest_Public_DNS (WAN DNS)"
+      ],
+      [
+       "Security",
+       "GUEST_Internet-ALLOW"
+      ],
+      [
+       "Forwarding",
+       "Guest-Direct-Internet: local breakout"
+      ]
+     ],
+     "via": "Direct"
+    },
+    {
+     "id": "G03",
+     "from": "it-endpoint-stl-01",
+     "to": "ip.zscaler.com",
+     "port": 443,
+     "kind": "egress",
+     "expect": "ZIA",
+     "rule": "fwd Default ZIA Rule (ZIA-DTLS)",
+     "story": "Compare: the corporate IT user goes through ZIA",
+     "policy": "Forwarding",
+     "group": "Internet only",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "Default allow"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "G04",
+     "from": "stl-guest-01",
+     "to": "www.zoom.us",
+     "port": "",
+     "kind": "dns",
+     "expect": "ALLOW",
+     "rule": "DNS Guest_Public_DNS (WAN DNS)",
+     "story": "Guest resolves public names",
+     "policy": "DNS",
+     "group": "Guest DNS",
+     "chain": [
+      [
+       "DNS",
+       "Guest_Public_(WAN DNS)"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "G05",
+     "from": "stl-guest-01",
+     "to": "dc1-web.vbztbranch.us",
+     "port": "",
+     "kind": "dns",
+     "expect": "BLOCK",
+     "rule": "DNS Guest_Internal_DNS_Reject",
+     "story": "Guest cannot even resolve internal names",
+     "policy": "DNS",
+     "group": "Guest DNS",
+     "chain": [
+      [
+       "DNS",
+       "Guest_Internal_DNS_Reject"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "G06",
+     "from": "stl-guest-01",
+     "to": "it-endpoint-stl-01",
+     "port": 22,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "GUEST_All-DROP",
+     "story": "Guest cannot reach corporate devices at the site",
+     "policy": "Security",
+     "group": "No lateral movement",
+     "chain": [
+      [
+       "Security",
+       "GUEST_All-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "G07",
+     "from": "stl-guest-01",
+     "to": "dc1-web",
+     "port": 80,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "GUEST_All-DROP",
+     "story": "Guest cannot reach the data center",
+     "policy": "Security",
+     "group": "No lateral movement",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "GUEST_All-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "G08",
+     "from": "stl-guest-01",
+     "to": "dc1-web.vbztbranch.us",
+     "port": "",
+     "kind": "zpa",
+     "expect": "BLOCK",
+     "rule": "GUEST_ZPA-DROP + DNS reject",
+     "story": "Guest cannot use private apps over ZPA",
+     "policy": "Security",
+     "group": "No lateral movement",
+     "chain": [
+      [
+       "DNS",
+       "Guest_Internal_DNS_Reject"
+      ],
+      [
+       "Security",
+       "GUEST_ZPA-DROP"
+      ]
+     ],
+     "via": "ZPA"
+    }
+   ]
+  },
+  {
+   "id": "zpa",
+   "title": "Private apps by FQDN over ZPA (branch to DC)",
+   "site": "STL01 / DAL",
+   "pitch": "Users at the branch open dc1-web.vbztbranch.us by name. The ZTB's DNS answers with a ZPA synthetic IP and forwards the session to ZPA, which connects through the App Connector in the DC. No routes, no VPN, per-app access policy.",
+   "tests": [
+    {
+     "id": "Z01",
+     "from": "it-endpoint-stl-01",
+     "to": "dc1-web.vbztbranch.us",
+     "port": "",
+     "kind": "dns",
+     "expect": "ALLOW",
+     "rule": "DNS Default-ZPA-DNS-Policy",
+     "story": "Branch DNS answers app FQDNs with a ZPA synthetic IP",
+     "policy": "DNS",
+     "group": "Branch to DC by FQDN (ZPA)",
+     "chain": [
+      [
+       "DNS",
+       "Default-ZPA-DNS-Policy"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "Z02",
+     "from": "it-endpoint-stl-01",
+     "to": "dc1-web.vbztbranch.us",
+     "port": "",
+     "kind": "zpa",
+     "expect": "ALLOW",
+     "rule": "fwd Default-ZPA-PBR",
+     "story": "STL user opens the DC web app by name - brokered by ZPA, no route to the DC",
+     "policy": "Forwarding",
+     "group": "Branch to DC by FQDN (ZPA)",
+     "chain": [
+      [
+       "DNS",
+       "Default ZPA DNS: answers a ZPA synthetic IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (no site rule matches; ZPA decides)"
+      ],
+      [
+       "Forwarding",
+       "Default-ZPA-PBR: to ZPA"
+      ],
+      [
+       "ZPA",
+       "STL-----DC1-App-FQDN"
+      ]
+     ],
+     "via": "ZPA"
+    },
+    {
+     "id": "Z03",
+     "from": "dal-web01",
+     "to": "dc1-web.vbztbranch.us",
+     "port": "",
+     "kind": "zpa",
+     "expect": "ALLOW",
+     "rule": "fwd Default-ZPA-PBR",
+     "story": "Dallas host opens the same app by name",
+     "policy": "Forwarding",
+     "group": "Branch to DC by FQDN (ZPA)",
+     "chain": [
+      [
+       "DNS",
+       "Default ZPA DNS: answers a ZPA synthetic IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (no site rule matches; ZPA decides)"
+      ],
+      [
+       "Forwarding",
+       "Default-ZPA-PBR: to ZPA"
+      ],
+      [
+       "ZPA",
+       "DAL------DC1-App-FQDN"
+      ]
+     ],
+     "via": "ZPA"
+    },
+    {
+     "id": "Z04",
+     "from": "stl-guest-01",
+     "to": "dc1-web.vbztbranch.us",
+     "port": "",
+     "kind": "zpa",
+     "expect": "BLOCK",
+     "rule": "GUEST_ZPA-DROP",
+     "story": "Guests are excluded from private apps",
+     "policy": "Security",
+     "group": "Who is excluded",
+     "chain": [
+      [
+       "DNS",
+       "Guest_Internal_DNS_Reject"
+      ],
+      [
+       "Security",
+       "GUEST_ZPA-DROP"
+      ]
+     ],
+     "via": "ZPA"
+    },
+    {
+     "id": "Z05",
+     "from": "it-endpoint-stl-01",
+     "to": "dc1-web.vbztbranch.us",
+     "port": "",
+     "kind": "pse",
+     "expect": "PUBLIC",
+     "rule": "ZPA redirection: Preferred PSE unreachable from STL WAN, falls back to public ZPA",
+     "story": "St. Louis uses the public ZPA cloud: almost nothing crosses the DC1 PSE (bytes measured on the PSE)",
+     "policy": "Security",
+     "group": "Private Service Edge",
+     "wan": "192.168.1.13",
+     "chain": [
+      [
+       "DNS",
+       "Default ZPA DNS: answers a ZPA synthetic IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (no site rule matches; ZPA decides)"
+      ],
+      [
+       "Forwarding",
+       "Default-ZPA-PBR: to ZPA"
+      ],
+      [
+       "ZPA",
+       "Public ZPA cloud (PSE not reachable from STL)"
+      ]
+     ],
+     "via": "ZPA"
+    },
+    {
+     "id": "Z06",
+     "from": "dal-web01",
+     "to": "dc1-web.vbztbranch.us",
+     "port": "",
+     "kind": "pse",
+     "expect": "PSE",
+     "rule": "ZPA redirection: ZTB-Branches-Prefer-DC1-PSE",
+     "story": "Dallas traffic rides the Private Service Edge in DC1 (bytes measured on the PSE)",
+     "policy": "Security",
+     "group": "Private Service Edge",
+     "wan": "192.168.1.61",
+     "chain": [
+      [
+       "DNS",
+       "Default ZPA DNS: answers a ZPA synthetic IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (no site rule matches; ZPA decides)"
+      ],
+      [
+       "Forwarding",
+       "Default-ZPA-PBR: to ZPA"
+      ],
+      [
+       "ZPA",
+       "Redirection: Preferred PSE DC1-Lab-PSE"
+      ]
+     ],
+     "via": "ZPA"
+    }
+   ]
+  },
+  {
+   "id": "branch",
+   "title": "Branch services: cameras, voice, print, ZPA and ZIA",
+   "site": "STL01 / DAL / DC1",
+   "pitch": "A typical branch with centralized services. Cameras and phones use the routed tunnel to reach exactly one DC server each. The DC print server can push to the branch printer and nothing else. Users reach print, HR and Finance by name through ZPA, with per-site access policy. Internet goes through ZIA URL filtering. One ZTB enforces all of it.",
+   "tests": [
+    {
+     "id": "B01",
+     "from": "iot-cam-01",
+     "to": "dc1-nvr",
+     "port": 554,
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "BR-CAM-TO-DC-NVR",
+     "story": "Branch camera streams RTSP to the DC recorder over the routed tunnel",
+     "policy": "Security",
+     "group": "Cameras and phones to the DC (routed tunnel)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "BR-CAM-TO-DC-NVR"
+      ],
+      [
+       "Forwarding",
+       "RT-to-DC: routed tunnel over the internet to the RT hub"
+      ]
+     ],
+     "via": "Routed tunnel"
+    },
+    {
+     "id": "B02",
+     "from": "stl-phone-01",
+     "to": "dc1-callmgr",
+     "port": 5060,
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "BR-PHONE-TO-DC-CALLMGR",
+     "story": "Desk phone on voice VLAN 70 registers to the DC call manager (SIP)",
+     "policy": "Security",
+     "group": "Cameras and phones to the DC (routed tunnel)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "BR-PHONE-TO-DC-CALLMGR"
+      ],
+      [
+       "Forwarding",
+       "RT-to-DC: routed tunnel over the internet to the RT hub"
+      ]
+     ],
+     "via": "Routed tunnel"
+    },
+    {
+     "id": "B03",
+     "from": "stl-phone-01",
+     "to": "dc1-nvr",
+     "port": 554,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "BR-VOICE-TO-PRIV-DROP",
+     "story": "The phone can reach the call manager and nothing else private",
+     "policy": "Security",
+     "group": "Cameras and phones to the DC (routed tunnel)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "BR-VOICE-TO-PRIV-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "B04",
+     "from": "iot-cam-01",
+     "to": "dc1-callmgr",
+     "port": 5060,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-IOT-TO-PRIV-DROP",
+     "story": "The camera can reach the recorder only, not other DC services",
+     "policy": "Security",
+     "group": "Cameras and phones to the DC (routed tunnel)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "PLANT-IOT-TO-PRIV-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "B05",
+     "from": "it-endpoint-stl-01",
+     "to": "dc1-nvr",
+     "port": 554,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "fwd RT-to-DC covers VLANs 50/70/80 only",
+     "story": "IT users get DC apps through ZPA, not by routing into the DC",
+     "policy": "Forwarding",
+     "group": "Cameras and phones to the DC (routed tunnel)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "System-All-Networks (flow log)"
+      ],
+      [
+       "Forwarding",
+       "No routed-tunnel rule for VLAN 20: never enters the tunnel"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "B06",
+     "from": "dc1-print",
+     "to": "iot-printer-01",
+     "port": 9100,
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "BR-DC-PRINTSRV-TO-PRINTER",
+     "story": "Central print server pushes a job to the branch label printer (JetDirect 9100)",
+     "policy": "Security",
+     "group": "DC services into the branch (least privilege)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "BR-DC-PRINTSRV-TO-PRINTER"
+      ],
+      [
+       "Forwarding",
+       "DC hub: BGP route back over the tunnel"
+      ]
+     ],
+     "via": "Routed tunnel"
+    },
+    {
+     "id": "B07",
+     "from": "dc1-print",
+     "to": "iot-cam-01",
+     "port": 22,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "BR-DC-TO-BRANCH-DROP",
+     "story": "The print server cannot touch anything else in the branch",
+     "policy": "Security",
+     "group": "DC services into the branch (least privilege)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "BR-DC-TO-BRANCH-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "B08",
+     "from": "dc1-nvr",
+     "to": "iot-printer-01",
+     "port": 9100,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "BR-DC-TO-BRANCH-DROP",
+     "story": "Other DC servers cannot reach the branch printer",
+     "policy": "Security",
+     "group": "DC services into the branch (least privilege)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "BR-DC-TO-BRANCH-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "B10",
+     "from": "it-endpoint-stl-01",
+     "to": "print.vbztbranch.us",
+     "port": "",
+     "kind": "zpa",
+     "expect": "ALLOW",
+     "rule": "ZPA STL-----DC1-App-FQDN (+DC1-Print-Service)",
+     "story": "STL user prints to the DC print server by name through ZPA (IPP 631)",
+     "policy": "ZPA access",
+     "group": "Private apps by name (ZPA, per-site policy)",
+     "path": ":631/",
+     "app_host": "dc1-print",
+     "chain": [
+      [
+       "DNS",
+       "Default ZPA DNS: answers a ZPA synthetic IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (no site rule matches; ZPA decides)"
+      ],
+      [
+       "Forwarding",
+       "Default-ZPA-PBR: to ZPA"
+      ],
+      [
+       "ZPA",
+       "STL-----DC1-App-FQDN (+DC1-Print-Service)"
+      ]
+     ],
+     "via": "ZPA"
+    },
+    {
+     "id": "B11",
+     "from": "it-endpoint-stl-01",
+     "to": "hr.vbztbranch.us",
+     "port": "",
+     "kind": "zpa",
+     "expect": "ALLOW",
+     "rule": "ZPA STL-----DC1-App-FQDN (+DC1-HR-Portal)",
+     "story": "STL user opens the HR portal by name",
+     "policy": "ZPA access",
+     "group": "Private apps by name (ZPA, per-site policy)",
+     "app_host": "dc1-apps",
+     "chain": [
+      [
+       "DNS",
+       "Default ZPA DNS: answers a ZPA synthetic IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (no site rule matches; ZPA decides)"
+      ],
+      [
+       "Forwarding",
+       "Default-ZPA-PBR: to ZPA"
+      ],
+      [
+       "ZPA",
+       "STL-----DC1-App-FQDN (+DC1-HR-Portal)"
+      ]
+     ],
+     "via": "ZPA"
+    },
+    {
+     "id": "B12",
+     "from": "it-endpoint-stl-01",
+     "to": "finance.vbztbranch.us",
+     "port": "",
+     "kind": "zpa",
+     "expect": "BLOCK",
+     "rule": "No STL01 rule for DC1-Finance-Portal",
+     "story": "Finance is published to Dallas only: STL gets no synthetic IP and no path",
+     "policy": "ZPA access",
+     "group": "Private apps by name (ZPA, per-site policy)",
+     "app_host": "dc1-apps",
+     "chain": [
+      [
+       "DNS",
+       "Default ZPA DNS: answers a ZPA synthetic IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (no site rule matches; ZPA decides)"
+      ],
+      [
+       "Forwarding",
+       "Default-ZPA-PBR: to ZPA"
+      ],
+      [
+       "ZPA",
+       "No STL01 rule for DC1-Finance-Portal"
+      ]
+     ],
+     "via": "ZPA"
+    },
+    {
+     "id": "B13",
+     "from": "dal-web01",
+     "to": "finance.vbztbranch.us",
+     "port": "",
+     "kind": "zpa",
+     "expect": "ALLOW",
+     "rule": "ZPA DAL------DC1-App-FQDN (+Finance)",
+     "story": "Dallas opens the same Finance portal: same app, different site, different answer",
+     "policy": "ZPA access",
+     "group": "Private apps by name (ZPA, per-site policy)",
+     "app_host": "dc1-apps",
+     "chain": [
+      [
+       "DNS",
+       "Default ZPA DNS: answers a ZPA synthetic IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (no site rule matches; ZPA decides)"
+      ],
+      [
+       "Forwarding",
+       "Default-ZPA-PBR: to ZPA"
+      ],
+      [
+       "ZPA",
+       "DAL------DC1-App-FQDN (+Finance)"
+      ]
+     ],
+     "via": "ZPA"
+    },
+    {
+     "id": "B20",
+     "from": "it-endpoint-stl-01",
+     "to": "http://www.888casino.com/",
+     "port": "",
+     "kind": "url",
+     "expect": "BLOCK",
+     "rule": "ZIA LAB-BRANCH-BLOCK-GAMBLING",
+     "story": "Branch internet goes through ZIA: gambling is blocked with a Zscaler block page",
+     "policy": "ZIA URL filtering",
+     "group": "Internet (ZIA from the branch)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "LAB-BRANCH-BLOCK-GAMBLING"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "B21",
+     "from": "it-endpoint-stl-01",
+     "to": "http://example.com/",
+     "port": "",
+     "kind": "url",
+     "expect": "ALLOW",
+     "rule": "ZIA default allow",
+     "story": "Normal sites load as usual",
+     "policy": "ZIA URL filtering",
+     "group": "Internet (ZIA from the branch)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "default allow"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "B22",
+     "from": "dal-web01",
+     "to": "http://www.888casino.com/",
+     "port": "",
+     "kind": "url",
+     "expect": "BLOCK",
+     "rule": "ZIA LAB-BRANCH-BLOCK-GAMBLING (DallasClub)",
+     "story": "Same ZIA policy applies at Dallas",
+     "policy": "ZIA URL filtering",
+     "group": "Internet (ZIA from the branch)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "LAB-BRANCH-BLOCK-GAMBLING (DallasClub)"
+      ]
+     ],
+     "via": "ZIA"
+    }
+   ]
+  },
+  {
+   "id": "inet",
+   "title": "Internet, AI and geo-blocking",
+   "site": "STL01",
+   "pitch": "Most printers and cameras need their vendor cloud, so the ZTB allows each device type exactly one vendor domain set and nothing else. Users get sanctioned AI (ChatGPT, Gemini); shadow AI like DeepSeek gets a Zscaler block page; plant devices never reach any AI API. ZIA's cloud firewall drops anything going to Russia, North Korea or China.",
+   "tests": [
+    {
+     "id": "I01",
+     "from": "iot-printer-01",
+     "to": "https://www.hpsmart.com/",
+     "port": 443,
+     "kind": "https",
+     "expect": "ALLOW",
+     "rule": "PLANT-PRINTER-CLOUD",
+     "story": "The label printer reaches HP's cloud (HP Smart / ePrint) for firmware and cloud print",
+     "policy": "Security",
+     "group": "Devices reach only their vendor cloud (ZTB domain rules)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "PLANT-PRINTER-CLOUD"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "Default allow"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "I02",
+     "from": "iot-printer-01",
+     "to": "https://www.example.com/",
+     "port": 443,
+     "kind": "https",
+     "expect": "BLOCK",
+     "rule": "PLANT-IOT-NO-INET",
+     "story": "...and nothing else on the internet",
+     "policy": "Security",
+     "group": "Devices reach only their vendor cloud (ZTB domain rules)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "PLANT-IOT-NO-INET"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "I03",
+     "from": "iot-cam-01",
+     "to": "https://www.verkada.com/",
+     "port": 443,
+     "kind": "https",
+     "expect": "ALLOW",
+     "rule": "PLANT-CAM-CLOUD",
+     "story": "The camera reaches its vendor cloud (Verkada) only",
+     "policy": "Security",
+     "group": "Devices reach only their vendor cloud (ZTB domain rules)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "PLANT-CAM-CLOUD"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "Default allow"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "I04",
+     "from": "iot-cam-01",
+     "to": "https://www.example.com/",
+     "port": 443,
+     "kind": "https",
+     "expect": "BLOCK",
+     "rule": "PLANT-IOT-NO-INET",
+     "story": "The camera cannot browse anywhere else",
+     "policy": "Security",
+     "group": "Devices reach only their vendor cloud (ZTB domain rules)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "PLANT-IOT-NO-INET"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "I05",
+     "from": "it-endpoint-stl-01",
+     "to": "https://chatgpt.com/",
+     "port": 443,
+     "kind": "https",
+     "expect": "ALLOW",
+     "rule": "ZIA SaaS Application Policy (sanctioned GenAI)",
+     "story": "A user opens ChatGPT: sanctioned AI is allowed (and visible in ZIA logs)",
+     "policy": "ZIA SaaS policy",
+     "group": "AI apps: sanctioned yes, shadow AI no, devices never (ZIA + ZTB)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "SaaS Application Policy (sanctioned GenAI)"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "I06",
+     "from": "it-endpoint-stl-01",
+     "to": "https://gemini.google.com/",
+     "port": 443,
+     "kind": "https",
+     "expect": "ALLOW",
+     "rule": "ZIA SaaS Application Policy (sanctioned GenAI)",
+     "story": "Google Gemini is allowed too",
+     "policy": "ZIA SaaS policy",
+     "group": "AI apps: sanctioned yes, shadow AI no, devices never (ZIA + ZTB)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "SaaS Application Policy (sanctioned GenAI)"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "I07",
+     "from": "it-endpoint-stl-01",
+     "to": "http://chat.deepseek.com/",
+     "port": "",
+     "kind": "url",
+     "expect": "BLOCK",
+     "rule": "ZIA LAB-AI-BLOCK-DEEPSEEK",
+     "story": "Shadow AI: DeepSeek gets the Zscaler block page",
+     "policy": "ZIA SaaS policy",
+     "group": "AI apps: sanctioned yes, shadow AI no, devices never (ZIA + ZTB)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "LAB-AI-BLOCK-DEEPSEEK"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "I08",
+     "from": "iot-cam-01",
+     "to": "https://api.openai.com/",
+     "port": 443,
+     "kind": "https",
+     "expect": "BLOCK",
+     "rule": "PLANT-IOT-NO-INET",
+     "story": "A camera never talks to an AI API, even a sanctioned one",
+     "policy": "Security",
+     "group": "AI apps: sanctioned yes, shadow AI no, devices never (ZIA + ZTB)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "PLANT-IOT-NO-INET"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "I09",
+     "from": "l1-plc-01",
+     "to": "https://api.openai.com/",
+     "port": 443,
+     "kind": "https",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-NO-INET",
+     "story": "A PLC has no path to any AI service",
+     "policy": "Security",
+     "group": "AI apps: sanctioned yes, shadow AI no, devices never (ZIA + ZTB)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "PLANT-OT-NO-INET"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "I10",
+     "from": "it-endpoint-stl-01",
+     "to": "http://www.yandex.ru/",
+     "port": "",
+     "kind": "url",
+     "expect": "BLOCK",
+     "rule": "ZIA LAB-GEO-BLOCK-RU-KP-CN",
+     "story": "Russia: blocked by destination country",
+     "policy": "ZIA firewall",
+     "group": "Geo-blocking by destination country (ZIA cloud firewall)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "LAB-GEO-BLOCK-RU-KP-CN"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "I11",
+     "from": "it-endpoint-stl-01",
+     "to": "http://kcna.kp/",
+     "port": "",
+     "kind": "url",
+     "expect": "BLOCK",
+     "rule": "ZIA LAB-GEO-BLOCK-RU-KP-CN",
+     "story": "North Korea: blocked by destination country",
+     "policy": "ZIA firewall",
+     "group": "Geo-blocking by destination country (ZIA cloud firewall)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "LAB-GEO-BLOCK-RU-KP-CN"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "I12",
+     "from": "it-endpoint-stl-01",
+     "to": "http://www.tsinghua.edu.cn/",
+     "port": "",
+     "kind": "url",
+     "expect": "BLOCK",
+     "rule": "ZIA LAB-GEO-BLOCK-RU-KP-CN",
+     "story": "China: blocked by destination country",
+     "policy": "ZIA firewall",
+     "group": "Geo-blocking by destination country (ZIA cloud firewall)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "LAB-GEO-BLOCK-RU-KP-CN"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "I13",
+     "from": "it-endpoint-stl-01",
+     "to": "http://example.com/",
+     "port": "",
+     "kind": "url",
+     "expect": "ALLOW",
+     "rule": "ZIA default allow",
+     "story": "Everything else still works",
+     "policy": "ZIA URL filtering",
+     "group": "Geo-blocking by destination country (ZIA cloud firewall)",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "default allow"
+      ]
+     ],
+     "via": "ZIA"
+    }
+   ]
+  },
+  {
+   "id": "dark",
+   "title": "Dark plant: nothing to find from the internet",
+   "site": "STL01",
+   "pitch": "We play attacker on the WAN side of St. Louis (the lab LAN in front of the ZTB stands in for the internet). The ZTB opens no inbound ports and the plant subnets are not routable from outside, so a scan finds nothing. The only way to an app is ZPA: the user signs in to Zscaler and ZPA brokers an outbound-initiated session through the App Connector.",
+   "tests": [
+    {
+     "id": "O01",
+     "from": "outside",
+     "to": "192.168.1.13",
+     "port": 22,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "ZTB WAN: no inbound listeners",
+     "story": "SSH to the plant's WAN address: nothing answers",
+     "policy": "ZTB WAN",
+     "group": "An attacker on the internet side of the plant",
+     "chain": [],
+     "via": "WAN"
+    },
+    {
+     "id": "O02",
+     "from": "outside",
+     "to": "192.168.1.13",
+     "port": 443,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "ZTB WAN: no inbound listeners",
+     "story": "HTTPS to the WAN: no web portal, no VPN login page to attack",
+     "policy": "ZTB WAN",
+     "group": "An attacker on the internet side of the plant",
+     "chain": [],
+     "via": "WAN"
+    },
+    {
+     "id": "O03",
+     "from": "outside",
+     "to": "192.168.1.13",
+     "port": 502,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "ZTB WAN: no inbound listeners",
+     "story": "Modbus from the internet: nothing answers",
+     "policy": "ZTB WAN",
+     "group": "An attacker on the internet side of the plant",
+     "chain": [],
+     "via": "WAN"
+    },
+    {
+     "id": "O04",
+     "from": "outside",
+     "to": "192.168.1.13",
+     "port": "top 100",
+     "kind": "scan",
+     "expect": "BLOCK",
+     "rule": "ZTB WAN: no inbound listeners",
+     "story": "Port scan of the plant's WAN (top 100 ports): zero open",
+     "policy": "ZTB WAN",
+     "group": "An attacker on the internet side of the plant",
+     "chain": [],
+     "via": "WAN"
+    },
+    {
+     "id": "O05",
+     "from": "outside",
+     "to": "192.168.1.13",
+     "port": "",
+     "kind": "ping",
+     "expect": "BLOCK",
+     "rule": "ZTB WAN: no inbound listeners",
+     "story": "It does not even answer ping",
+     "policy": "ZTB WAN",
+     "group": "An attacker on the internet side of the plant",
+     "chain": [],
+     "via": "WAN"
+    },
+    {
+     "id": "O06",
+     "from": "outside",
+     "to": "l1-plc-01",
+     "port": 502,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "No inbound route to plant subnets",
+     "story": "Go straight for a PLC: its address is not reachable from outside",
+     "policy": "ZTB WAN",
+     "group": "An attacker on the internet side of the plant",
+     "chain": [],
+     "via": "WAN"
+    },
+    {
+     "id": "O07",
+     "from": "outside",
+     "to": "https://demo-x0a-vbztbranch-us.two.zsproxy.net/",
+     "port": "",
+     "kind": "ba",
+     "expect": "ZPA LOGIN",
+     "rule": "ZPA Browser Access (Lab-Demo-Dashboards) + access rule Allow VB Proxmox",
+     "story": "The demo console is reachable only through ZPA: Zscaler sends you to sign in first",
+     "policy": "ZPA access",
+     "group": "The only way in: ZPA, after sign-in",
+     "chain": [],
+     "via": "ZPA"
+    },
+    {
+     "id": "O08",
+     "from": "outside",
+     "to": "https://pve-x07-vbztbranch-us.two.zsproxy.net/",
+     "port": "",
+     "kind": "ba",
+     "expect": "ZPA LOGIN",
+     "rule": "ZPA Browser Access (Proxmox-Cluster-GUI) + access rule Allow VB Proxmox",
+     "story": "Same for Proxmox: identity first, then a brokered session through the App Connector",
+     "policy": "ZPA access",
+     "group": "The only way in: ZPA, after sign-in",
+     "chain": [],
+     "via": "ZPA"
+    },
+    {
+     "id": "O09",
+     "from": "outside",
+     "to": "https://plant-vendors-vbztbranch-us.pra.two.zscalerportal.net/",
+     "port": "",
+     "kind": "ba",
+     "expect": "ZPA LOGIN",
+     "rule": "ZPA PRA portal Plant Vendor Portal + access rule PRA-OT-Vendors-STL-Plant",
+     "story": "OT vendor portal (Privileged Remote Access): sign in first, then a recorded SSH console to Line 1 only. No VPN, no open port at the plant",
+     "policy": "ZPA access",
+     "group": "The only way in: ZPA, after sign-in",
+     "chain": [],
+     "via": "ZPA"
+    }
+   ]
+  },
+  {
+   "id": "rt",
+   "title": "Routed tunnel: site to DC and site to site",
+   "site": "STL01 / DAL / DC1",
+   "pitch": "The routed tunnel is a crutch, not the default: users and most apps reach the DC by name over ZPA. STL VLAN 80 (RT-LEGACY, 10.10.80.0/24) holds the two things ZPA cannot carry here: a legacy MES that talks to a DC app by hard-coded IP and is called back by it (DC VLAN 110), and a paging/voice gateway whose SIP/RTP uses dynamic ports and server-initiated calls (DC VLAN 120). The RT forwarding rules list only the VLANs that need IP routing: VLAN 80 here, plus cameras (VLAN 50) and phones (VLAN 70) in the Branch services scenario. Everything else never enters the tunnel. The tunnels are encrypted and run over the internet to the RT hub (dc-ztb-hub-rt) in DC1, which routes to the DC core (BGP) and between plants: site to site is hub-and-spoke (traceroute STL to Dallas shows the hub overlay 100.64.193.93 as hop 2).",
+   "tests": [
+    {
+     "id": "R01",
+     "from": "stl-rt-lxc01",
+     "to": "dc1-rt-110",
+     "port": 5201,
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "fwd RT-to-DC (routed tunnel)",
+     "story": "Legacy MES on VLAN 80 pushes batch data to the DC legacy app on a hard-coded IP and port (5201). The app has no FQDN and the server calls back by IP, so it cannot be a ZPA app segment.",
+     "policy": "Forwarding",
+     "group": "Why VLAN 80 needs the tunnel: legacy app (DC VLAN 110)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "System-All-Networks (flow log)"
+      ],
+      [
+       "Forwarding",
+       "RT-to-DC: routed tunnel over the internet to the RT hub"
+      ]
+     ],
+     "via": "Routed tunnel"
+    },
+    {
+     "id": "R02",
+     "from": "stl-rt-lxc01",
+     "to": "dc1-rt-110",
+     "port": 22,
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "fwd RT-to-DC (routed tunnel)",
+     "story": "Same legacy server, nightly SFTP file drop by IP",
+     "policy": "Forwarding",
+     "group": "Why VLAN 80 needs the tunnel: legacy app (DC VLAN 110)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "System-All-Networks (flow log)"
+      ],
+      [
+       "Forwarding",
+       "RT-to-DC: routed tunnel over the internet to the RT hub"
+      ]
+     ],
+     "via": "Routed tunnel"
+    },
+    {
+     "id": "R03",
+     "from": "stl-rt-lxc01",
+     "to": "dc1-voice-120",
+     "port": "",
+     "kind": "ping",
+     "expect": "ALLOW",
+     "rule": "fwd RT-to-DC",
+     "story": "Paging/voice gateway on VLAN 80 reaches the DC voice server on VLAN 120. SIP/RTP uses dynamic UDP ports and the server initiates calls to the gateway; ZPA only brokers sessions started from the branch.",
+     "policy": "Forwarding",
+     "group": "Why VLAN 80 needs the tunnel: voice (DC VLAN 120)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "System-All-Networks (flow log)"
+      ],
+      [
+       "Forwarding",
+       "RT-to-DC: routed tunnel over the internet to the RT hub"
+      ]
+     ],
+     "via": "Routed tunnel"
+    },
+    {
+     "id": "R04",
+     "from": "stl-rt-lxc01",
+     "to": "10.20.80.1",
+     "port": "",
+     "kind": "ping",
+     "expect": "ALLOW",
+     "rule": "fwd RT-to-DAL",
+     "story": "Plant to plant: STL VLAN 80 replicates recipes with Dallas VLAN 80. ZPA connects users to apps, not site to site, so this rides the tunnel (via the RT hub).",
+     "policy": "Forwarding",
+     "group": "Site to site (STL VLAN 80 <-> DAL VLAN 80)",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "System-All-Networks (flow log)"
+      ],
+      [
+       "Forwarding",
+       "RT-to-DAL: routed tunnel over the internet to the RT hub"
+      ]
+     ],
+     "via": "Routed tunnel"
+    },
+    {
+     "id": "R05",
+     "from": "it-endpoint-stl-01",
+     "to": "dc1-rt-110",
+     "port": 22,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "No RT forwarding rule for VLAN 20",
+     "story": "The crutch is scoped: IT users on VLAN 20 get no route to the DC. They reach DC apps by name over ZPA.",
+     "policy": "Forwarding",
+     "group": "Scoped: only listed VLANs ride the tunnel",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "System-All-Networks (flow log)"
+      ],
+      [
+       "Forwarding",
+       "No routed-tunnel rule for VLAN 20: never enters the tunnel"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "R06",
+     "from": "dal-jump",
+     "to": "dc1-rt-110",
+     "port": 22,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL RT-to-DC is scoped to 10.20.80.0/24 only",
+     "story": "Dallas VLAN 90 has no routed-tunnel rule, so it cannot reach the DC by IP",
+     "policy": "Forwarding",
+     "group": "Scoped: only listed VLANs ride the tunnel",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "System-All-Networks (flow log)"
+      ],
+      [
+       "Forwarding",
+       "No routed-tunnel rule for VLAN 90: never enters the tunnel"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "R07",
+     "from": "dal-jump",
+     "to": "stl-rt-lxc01",
+     "port": "",
+     "kind": "ping",
+     "expect": "BLOCK",
+     "rule": "DAL RT-to-STL is scoped to 10.20.80.0/24 only",
+     "story": "Dallas VLAN 90 cannot reach the STL legacy VLAN either: its packets take the default WAN route, not the tunnel",
+     "policy": "Forwarding",
+     "group": "Scoped: only listed VLANs ride the tunnel",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "System-All-Networks (flow log)"
+      ],
+      [
+       "Forwarding",
+       "No routed-tunnel rule for VLAN 90: never enters the tunnel"
+      ]
+     ],
+     "via": "Local"
+    }
+   ]
+  },
+  {
+   "id": "roles",
+   "title": "Role-based east-west on one flat VLAN - Dallas",
+   "site": "DAL",
+   "pitch": "Dallas VLAN 20 is one flat subnet with web servers, IoT sensors and a jump host. Rules by role (group or tag) decide who talks; everything else on the VLAN is denied.",
+   "tests": [
+    {
+     "id": "D01",
+     "from": "dal-iot-01",
+     "to": "10.20.20.100",
+     "port": 80,
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "DAL-IOT-TO-WEB-TELEMETRY",
+     "story": "IoT sends telemetry to the web tier",
+     "policy": "Security",
+     "group": "Role-based east-west, one flat VLAN",
+     "chain": [
+      [
+       "Security",
+       "DAL-IOT-TO-WEB-TELEMETRY"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "D02",
+     "from": "dal-web01",
+     "to": "10.20.20.109",
+     "port": 8080,
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "DAL-WEB-POLL-IOT",
+     "story": "Web tier polls the IoT device API",
+     "policy": "Security",
+     "group": "Role-based east-west, one flat VLAN",
+     "chain": [
+      [
+       "Security",
+       "DAL-WEB-POLL-IOT"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "D03",
+     "from": "dal-jump",
+     "to": "10.20.20.100",
+     "port": 22,
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "DAL-JUMP-SSH",
+     "story": "Jump host may SSH to servers",
+     "policy": "Security",
+     "group": "Role-based east-west, one flat VLAN",
+     "chain": [
+      [
+       "Security",
+       "DAL-JUMP-SSH"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "D04",
+     "from": "dal-jump",
+     "to": "10.20.20.108",
+     "port": 22,
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "DAL-JUMP-SSH",
+     "story": "Jump host may SSH to IoT",
+     "policy": "Security",
+     "group": "Role-based east-west, one flat VLAN",
+     "chain": [
+      [
+       "Security",
+       "DAL-JUMP-SSH"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "D05",
+     "from": "dal-iot-01",
+     "to": "10.20.20.110",
+     "port": 8080,
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "Lab-Trusted",
+     "story": "Tag lab-trusted pair (.108 <-> .110)",
+     "policy": "Security",
+     "group": "Role-based east-west, one flat VLAN",
+     "chain": [
+      [
+       "Security",
+       "Lab-Trusted"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "D06",
+     "from": "dal-iot-04",
+     "to": "10.20.20.111",
+     "port": 8080,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "Lab-EW-Block",
+     "story": "IoT to IoT lateral movement blocked",
+     "policy": "Security",
+     "group": "Role-based east-west, one flat VLAN",
+     "chain": [
+      [
+       "Security",
+       "Lab-EW-Block"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "D07",
+     "from": "dal-web01",
+     "to": "10.20.20.102",
+     "port": 22,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-DENY-ALL-EW",
+     "story": "Web to web SSH blocked (same VLAN)",
+     "policy": "Security",
+     "group": "Role-based east-west, one flat VLAN",
+     "chain": [
+      [
+       "Security",
+       "DAL-DENY-ALL-EW"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "D08",
+     "from": "dal-web01",
+     "to": "10.20.20.102",
+     "port": 80,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-DENY-ALL-EW",
+     "story": "Web to web HTTP blocked",
+     "policy": "Security",
+     "group": "Role-based east-west, one flat VLAN",
+     "chain": [
+      [
+       "Security",
+       "DAL-DENY-ALL-EW"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "D09",
+     "from": "dal-iot-01",
+     "to": "10.20.20.100",
+     "port": 22,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-DENY-ALL-EW",
+     "story": "IoT cannot SSH the web tier",
+     "policy": "Security",
+     "group": "Role-based east-west, one flat VLAN",
+     "chain": [
+      [
+       "Security",
+       "DAL-DENY-ALL-EW"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "D10",
+     "from": "dal-jump",
+     "to": "10.20.20.100",
+     "port": 80,
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "DAL-DENY-ALL-EW",
+     "story": "Jump host gets SSH only",
+     "policy": "Security",
+     "group": "Role-based east-west, one flat VLAN",
+     "chain": [
+      [
+       "Security",
+       "DAL-DENY-ALL-EW"
+      ]
+     ],
+     "via": "Local"
+    }
+   ]
+  },
+  {
+   "id": "plat",
+   "title": "Operate it: M&A NAT, management, monitoring",
+   "site": "STL01 / DC1",
+   "pitch": "The day-two story. An acquired plant keeps its overlapping subnet and joins on day one: its users reach DC apps by name over ZPA, which is per-app, so the overlap never matters and nothing is routed. Only an app that can be reached solely by IP needs the routed tunnel, and that one flow is source-NATed to a unique pool on a single forwarding rule. Admins get a cloud CLI to each appliance in the ZTB console, with no inbound port and an allow-listed command set. The NOC polls SNMPv3 (SHA-512 / AES-256) from one allowed address; nobody else gets an answer. Every rule logs every flow.",
+   "tests": [
+    {
+     "id": "N02",
+     "from": "stl-rt-lxc01",
+     "to": "dc1-web.vbztbranch.us",
+     "port": "",
+     "kind": "zpa",
+     "expect": "ALLOW",
+     "rule": "ZPA STL-----DC1-App-FQDN",
+     "story": "The acquired plant (10.10.80.0/24, overlapping) opens the DC app by name through ZPA. ZPA connects users to apps, not networks, so the overlap never matters: no route, no NAT, no tunnel",
+     "policy": "ZPA access",
+     "group": "M&A day one: apps by name over ZPA (the default, overlap does not matter)",
+     "chain": [
+      [
+       "DNS",
+       "Default ZPA DNS: answers a ZPA synthetic IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (no site rule matches; ZPA decides)"
+      ],
+      [
+       "Forwarding",
+       "Default-ZPA-PBR: to ZPA"
+      ],
+      [
+       "ZPA",
+       "STL-----DC1-App-FQDN"
+      ]
+     ],
+     "via": "ZPA"
+    },
+    {
+     "id": "N01",
+     "from": "stl-rt-lxc01",
+     "to": "10.0.110.50",
+     "port": 7070,
+     "kind": "seenas",
+     "expect": "NAT",
+     "rule": "fwd MA-OVERLAP-SNAT-to-DC-legacy (policy-based SNAT, address pool 172.31.80.10-20) + route MA-NAT-POOL-ADVERTISE shared over RT",
+     "story": "The exception: one legacy app has no name and is called by IP (10.0.110.50:7070), so ZPA cannot front it. Only that flow rides the routed tunnel, and the ZTB source-NATs it to a unique pool so the DC sees 172.31.80.x and the overlap never collides. Everything else from the acquired plant stays on ZPA",
+     "policy": "Forwarding",
+     "group": "Exception: a legacy app reached only by IP (NAT on the routed tunnel)",
+     "chain": [
+      [
+       "DNS",
+       "None: legacy app by IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (flow log)"
+      ],
+      [
+       "Forwarding",
+       "MA-OVERLAP-SNAT-to-DC-legacy: routed tunnel + SNAT to 172.31.80.10-20"
+      ],
+      [
+       "Forwarding",
+       "DC1: DC-SVC-TO-MA-NAT-POOL returns replies to the hub"
+      ]
+     ],
+     "via": "Routed tunnel"
+    },
+    {
+     "id": "S01",
+     "from": "outside",
+     "to": "192.168.1.13",
+     "port": "",
+     "kind": "snmp",
+     "expect": "BLOCK",
+     "rule": "Site SNMP WAN access: ge5, client 192.168.1.236/32 only (SNMPv3 SHA-512 / AES-256)",
+     "story": "SNMPv3 on the WAN answers only the NOC (ZTB Watch). Anyone else polling the plant WAN gets silence",
+     "policy": "Management",
+     "group": "Operate it: management, monitoring",
+     "chain": [
+      [
+       "Security",
+       "SNMP WAN access: ge5, client 192.168.1.236/32"
+      ],
+      [
+       "Security",
+       "Global: SNMPv2 off, SNMPv3 SHA-512/AES-256"
+      ]
+     ],
+     "via": "WAN"
+    }
+   ]
+  },
+  {
+   "id": "survive",
+   "title": "Internet down: the plant keeps running",
+   "site": "STL01",
+   "cut": true,
+   "pitch": "We pull St. Louis off the internet (every packet from its WAN to anything beyond the local LAN is dropped at the switch), so ZIA, ZPA and the ZTB cloud are all unreachable. East-west policy lives on the appliance: allowed plant flows keep working, blocked flows stay blocked, and nothing local ever needed the cloud. Cloud paths (ZIA internet, ZPA private apps, guest internet) stop, as they should, and come back by themselves when the link returns. 'Prefer local learned routes over the ZIA and ZPA policies' is on at every site so local subnets never hairpin to the cloud.",
+   "tests": [
+    {
+     "id": "C01",
+     "from": "l1-hmi-01",
+     "to": "l1-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-HMI1-PLC1",
+     "story": "Line 1 HMI still writes to its PLC (Modbus 502) with no internet",
+     "policy": "Security",
+     "group": "Local east-west keeps working",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "PLANT-HMI1-PLC1"
+      ],
+      "yellow": [
+       "PLANT-HMI1-PLC1"
+      ],
+      "orange": [
+       "PLANT-HMI1-PLC1"
+      ],
+      "red": [
+       "KS-RED-PLANT-LOCKDOWN"
+      ]
+     },
+     "cut": true,
+     "base": "T01",
+     "chain": [
+      [
+       "Security",
+       "PLANT-HMI1-PLC1"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "C02",
+     "from": "l2-hmi-01",
+     "to": "l2-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-HMI2-PLC2",
+     "story": "Line 2 HMI to its PLC, no internet",
+     "policy": "Security",
+     "group": "Local east-west keeps working",
+     "cut": true,
+     "base": "T03",
+     "chain": [
+      [
+       "Security",
+       "PLANT-HMI2-PLC2"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "C03",
+     "from": "l1-plc-01",
+     "to": "l1-plc-02",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "/28 micro-subnet (L2, never reaches ZTB)",
+     "story": "PLC to PLC inside the /28 cell, no internet",
+     "policy": "Security",
+     "group": "Local east-west keeps working",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "ALLOW"
+     },
+     "ks_rule": {
+      "green": [
+       "/28 micro-subnet (L2, never reaches ZTB)"
+      ],
+      "yellow": [
+       "/28 micro-subnet (L2, never reaches ZTB)"
+      ],
+      "orange": [
+       "/28 micro-subnet (L2, never reaches ZTB)"
+      ],
+      "red": [
+       "/28 micro-subnet (L2, never reaches ZTB)"
+      ]
+     },
+     "cut": true,
+     "base": "T07",
+     "chain": [
+      [
+       "Security",
+       "/28 micro-subnet (L2, never reaches ZTB)"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "C04",
+     "from": "it-endpoint-stl-01",
+     "to": "stl-hist-01",
+     "port": "443",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-IT-HIST",
+     "story": "IT user still reads the historian (443), no internet",
+     "policy": "Security",
+     "group": "Local east-west keeps working",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "BLOCK",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "PLANT-IT-HIST"
+      ],
+      "yellow": [
+       "PLANT-IT-HIST"
+      ],
+      "orange": [
+       "KS-ORANGE-ISOLATE-IT-FROM-OT"
+      ],
+      "red": [
+       "KS-RED-PLANT-LOCKDOWN"
+      ]
+     },
+     "cut": true,
+     "base": "T16",
+     "chain": [
+      [
+       "Security",
+       "PLANT-IT-HIST"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "C05",
+     "from": "it-endpoint-stl-01",
+     "to": "iot-printer-01",
+     "port": "9100",
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "PLANT-IT-PRINTER",
+     "story": "IT user still prints to the plant printer (9100), no internet",
+     "policy": "Security",
+     "group": "Local east-west keeps working",
+     "ks": {
+      "yellow": "ALLOW",
+      "orange": "ALLOW",
+      "red": "BLOCK"
+     },
+     "ks_rule": {
+      "green": [
+       "PLANT-IT-PRINTER"
+      ],
+      "yellow": [
+       "PLANT-IT-PRINTER"
+      ],
+      "orange": [
+       "PLANT-IT-PRINTER"
+      ],
+      "red": [
+       "KS-RED-PLANT-LOCKDOWN"
+      ]
+     },
+     "cut": true,
+     "base": "T19",
+     "chain": [
+      [
+       "Security",
+       "PLANT-IT-PRINTER"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "C06",
+     "from": "l1-hmi-01",
+     "to": "l2-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-OT-EW-DROP",
+     "story": "Line 1 HMI still cannot reach the Line 2 PLC: the appliance keeps enforcing with no cloud",
+     "policy": "Security",
+     "group": "Policy still enforced",
+     "cut": true,
+     "base": "T02",
+     "chain": [
+      [
+       "Security",
+       "PLANT-OT-EW-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "C07",
+     "from": "it-endpoint-stl-01",
+     "to": "l1-plc-01",
+     "port": "502",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-IT-TO-OT-DROP",
+     "story": "IT user still cannot touch a PLC",
+     "policy": "Security",
+     "group": "Policy still enforced",
+     "cut": true,
+     "base": "T18",
+     "chain": [
+      [
+       "Security",
+       "PLANT-IT-TO-OT-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "C08",
+     "from": "it-endpoint-stl-01",
+     "to": "iot-cam-01",
+     "port": "80",
+     "kind": "tcp",
+     "expect": "BLOCK",
+     "rule": "PLANT-IT-TO-IOT-DROP",
+     "story": "IT user still cannot reach the camera",
+     "policy": "Security",
+     "group": "Policy still enforced",
+     "cut": true,
+     "base": "T20",
+     "chain": [
+      [
+       "Security",
+       "PLANT-IT-TO-IOT-DROP"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "C09",
+     "from": "stl-rt-lxc01",
+     "to": "dc1-rt-110",
+     "port": 5201,
+     "kind": "tcp",
+     "expect": "ALLOW",
+     "rule": "fwd RT-to-DC (routed tunnel)",
+     "story": "Legacy VLAN 80 still reaches the DC app over the routed tunnel. In this lab the RT hub sits on the same LAN, so this stands in for a branch with an MPLS or private circuit; over a pure internet circuit this flow would stop too",
+     "policy": "Forwarding",
+     "group": "Private circuit to the DC",
+     "cut": true,
+     "base": "R01",
+     "chain": [
+      [
+       "DNS",
+       "None: reached by IP, no FQDN"
+      ],
+      [
+       "Security",
+       "System-All-Networks (flow log)"
+      ],
+      [
+       "Forwarding",
+       "RT-to-DC: routed tunnel over the internet to the RT hub"
+      ]
+     ],
+     "via": "Routed tunnel"
+    },
+    {
+     "id": "C10",
+     "from": "it-endpoint-stl-01",
+     "to": "http://example.com/",
+     "port": "",
+     "kind": "url",
+     "expect": "BLOCK",
+     "rule": "ZIA default allow",
+     "story": "Internet through ZIA stops while the circuit is down",
+     "policy": "ZIA URL filtering",
+     "group": "Cloud paths stop (expected)",
+     "cut": true,
+     "base": "I13",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS (corporate resolver)"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "default allow"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "C11",
+     "from": "it-endpoint-stl-01",
+     "to": "dc1-web.vbztbranch.us",
+     "port": "",
+     "kind": "zpa",
+     "expect": "BLOCK",
+     "rule": "fwd Default-ZPA-PBR",
+     "story": "Private app through ZPA stops while the circuit is down",
+     "policy": "Forwarding",
+     "group": "Cloud paths stop (expected)",
+     "cut": true,
+     "base": "Z02",
+     "chain": [
+      [
+       "DNS",
+       "Default ZPA DNS: answers a ZPA synthetic IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (no site rule matches; ZPA decides)"
+      ],
+      [
+       "Forwarding",
+       "Default-ZPA-PBR: to ZPA"
+      ],
+      [
+       "ZPA",
+       "fwd Default-ZPA-PBR"
+      ]
+     ],
+     "via": "ZPA"
+    },
+    {
+     "id": "C12",
+     "from": "stl-guest-01",
+     "to": "https://www.example.com/",
+     "port": 443,
+     "kind": "https",
+     "expect": "BLOCK",
+     "rule": "GUEST_Internet-ALLOW + fwd Guest-Direct-Internet",
+     "story": "Guest direct internet stops while the circuit is down",
+     "policy": "Security",
+     "group": "Cloud paths stop (expected)",
+     "cut": true,
+     "base": "G01",
+     "chain": [
+      [
+       "DNS",
+       "Guest_Public_DNS (WAN DNS)"
+      ],
+      [
+       "Security",
+       "GUEST_Internet-ALLOW"
+      ],
+      [
+       "Forwarding",
+       "Guest-Direct-Internet: local breakout"
+      ]
+     ],
+     "via": "Direct"
+    }
+   ],
+   "recover": [
+    "I13",
+    "Z02",
+    "G01"
+   ]
+  },
+  {
+   "id": "dhcp",
+   "title": "Addressing: /32, /28 micro-subnet, server and relay",
+   "site": "STL01 / DAL",
+   "pitch": "How each device got its address. Dallas runs mixed mode: ZTB DHCP server on the plant VLANs and relay to the central Windows DHCP server on IT VLANs, on the same appliance.",
+   "tests": [
+    {
+     "id": "L01",
+     "from": "dal-web01",
+     "to": "",
+     "port": "",
+     "kind": "lease",
+     "expect": "/32",
+     "rule": "VLAN 20 relay to DC1 Windows DHCP",
+     "story": "Relayed lease is still a /32",
+     "policy": "DHCP",
+     "group": "Dallas: mixed server + relay",
+     "chain": [],
+     "via": "Local"
+    },
+    {
+     "id": "L02",
+     "from": "dal-testrelay",
+     "to": "",
+     "port": "",
+     "kind": "lease",
+     "expect": "/32",
+     "rule": "VLAN 70 relay to DC1 Windows DHCP",
+     "story": "Second relay VLAN",
+     "policy": "DHCP",
+     "group": "Dallas: mixed server + relay",
+     "chain": [],
+     "via": "Local"
+    },
+    {
+     "id": "L03",
+     "from": "dal-scada-01",
+     "to": "",
+     "port": "",
+     "kind": "lease",
+     "expect": "/32",
+     "rule": "VLAN 30 ZTB DHCP server, Device /32",
+     "story": "ZTB server hands out a /32",
+     "policy": "DHCP",
+     "group": "Dallas: mixed server + relay",
+     "chain": [],
+     "via": "Local"
+    },
+    {
+     "id": "L04",
+     "from": "dal-l1-hmi-01",
+     "to": "",
+     "port": "",
+     "kind": "lease",
+     "expect": "/32",
+     "rule": "VLAN 50 ZTB DHCP server, Device /32",
+     "story": "HMI on the OT cell VLAN is a /32",
+     "policy": "DHCP",
+     "group": "Dallas: mixed server + relay",
+     "chain": [],
+     "via": "Local"
+    },
+    {
+     "id": "L05",
+     "from": "dal-l1-plc-01",
+     "to": "",
+     "port": "",
+     "kind": "lease",
+     "expect": "/28",
+     "rule": "VLAN 50 reservation + micro-subnet /28",
+     "story": "PLC gets a /28 and gateway .209 from DHCP",
+     "policy": "DHCP",
+     "group": "Dallas: mixed server + relay",
+     "chain": [],
+     "via": "Local"
+    },
+    {
+     "id": "L06",
+     "from": "dal-iot-cam-01",
+     "to": "",
+     "port": "",
+     "kind": "lease",
+     "expect": "/32",
+     "rule": "VLAN 60 ZTB DHCP server, Device /32",
+     "story": "Camera is a /32",
+     "policy": "DHCP",
+     "group": "Dallas: mixed server + relay",
+     "chain": [],
+     "via": "Local"
+    },
+    {
+     "id": "L07",
+     "from": "it-endpoint-stl-01",
+     "to": "",
+     "port": "",
+     "kind": "lease",
+     "expect": "/32",
+     "rule": "STL ZTB DHCP server",
+     "story": "STL user is a /32",
+     "policy": "DHCP",
+     "group": "STL01: ZTB DHCP server + static micro-subnet",
+     "chain": [],
+     "via": "Local"
+    },
+    {
+     "id": "L08",
+     "from": "l1-plc-01",
+     "to": "",
+     "port": "",
+     "kind": "lease",
+     "expect": "/28",
+     "rule": "Static endpoint, micro-subnet /28",
+     "story": "STL PLC is statically addressed in a /28",
+     "policy": "DHCP",
+     "group": "STL01: ZTB DHCP server + static micro-subnet",
+     "chain": [],
+     "via": "Local"
+    },
+    {
+     "id": "L09",
+     "from": "stl-guest-01",
+     "to": "",
+     "port": "",
+     "kind": "lease",
+     "expect": "/32",
+     "rule": "Guest VLAN 40, ZTB DHCP",
+     "story": "Guest is a /32 too",
+     "policy": "DHCP",
+     "group": "STL01: ZTB DHCP server + static micro-subnet",
+     "chain": [],
+     "via": "Local"
+    }
+   ]
+  },
+  {
+   "id": "sfoha",
+   "title": "Enhanced HA: lose a circuit, keep the branch - SFO",
+   "site": "SFO",
+   "ha": true,
+   "pitch": "SFO runs two ZT 600s as an Enhanced HA pair. Each unit has its own internet circuit (ge6), they share the LAN, and a WAN transit link (ge5) joins them so either unit can use either circuit. Pull the active unit's circuit and it stays active for the LAN: its traffic crosses the WAN transit link and leaves on the other unit's circuit. Clients keep their gateway, their ZIA internet and their ZPA apps.",
+   "tests": [
+    {
+     "id": "H01",
+     "from": "sfo-client-01",
+     "to": "",
+     "port": "",
+     "kind": "lease",
+     "expect": "/24",
+     "rule": "SFO ClientVLAN 100 DHCP",
+     "story": "Client gets its lease from the active unit's DHCP (ClientVLAN 192.168.10.0/24)",
+     "policy": "DHCP",
+     "group": "Baseline",
+     "chain": [],
+     "via": "Local"
+    },
+    {
+     "id": "H02",
+     "from": "sfo-client-01",
+     "to": "192.168.10.254",
+     "port": "",
+     "kind": "ping",
+     "expect": "ALLOW",
+     "rule": "VRRP gateway",
+     "story": "Gateway answers: the VRRP virtual IP .254 lives on whichever unit is active",
+     "policy": "HA",
+     "group": "Baseline",
+     "chain": [
+      [
+       "Security",
+       "LAN gateway: VRRP virtual IP owned by the active unit"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "H03",
+     "from": "sfo-client-01",
+     "to": "https://ip.zscaler.com/",
+     "port": "",
+     "kind": "egress",
+     "expect": "ZIA",
+     "rule": "ZIA Default allow",
+     "story": "Internet goes through ZIA (DTLS tunnels on the WAN circuits)",
+     "policy": "Security",
+     "group": "Baseline",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "Default allow"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "H04",
+     "from": "sfo-client-01",
+     "to": "http://example.com/",
+     "port": "",
+     "kind": "url",
+     "expect": "ALLOW",
+     "rule": "ZIA Default allow",
+     "story": "A web page loads through ZIA",
+     "policy": "Security",
+     "group": "Baseline",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "Default allow"
+      ]
+     ],
+     "via": "ZIA"
+    },
+    {
+     "id": "H05",
+     "from": "sfo-client-01",
+     "to": "dc1-web.vbztbranch.us",
+     "port": "",
+     "kind": "zpa",
+     "expect": "ALLOW",
+     "rule": "ZPA SFO to DC1 apps",
+     "story": "Private app in DC1 by name over ZPA (location to location)",
+     "policy": "Security",
+     "group": "Baseline",
+     "chain": [
+      [
+       "DNS",
+       "Default ZPA DNS: answers a ZPA synthetic IP"
+      ],
+      [
+       "Security",
+       "System-All-Networks (no site rule matches; ZPA decides)"
+      ],
+      [
+       "Forwarding",
+       "Default-ZPA-PBR: to ZPA"
+      ],
+      [
+       "ZPA",
+       "SFO access to DC1 apps"
+      ]
+     ],
+     "via": "ZPA"
+    },
+    {
+     "id": "H06",
+     "from": "sfo-client-02",
+     "to": "https://ip.zscaler.com/",
+     "port": "",
+     "kind": "egress",
+     "expect": "ZIA",
+     "rule": "ZIA Default allow",
+     "story": "Second client: internet through ZIA",
+     "policy": "Security",
+     "group": "Baseline",
+     "chain": [
+      [
+       "DNS",
+       "Default DNS"
+      ],
+      [
+       "Security",
+       "System-All-Networks"
+      ],
+      [
+       "Forwarding",
+       "Default ZIA Rule: ZIA over DTLS"
+      ],
+      [
+       "ZIA",
+       "Default allow"
+      ]
+     ],
+     "via": "ZIA"
+    }
+   ]
+  },
+  {
+   "id": "nac",
+   "title": "NAC: only trusted MACs on the plant floor - St. Louis",
+   "site": "STL01",
+   "pitch": "ZTB keeps a Trusted MAC list (Security > Trusted MAC Authentication, imported from the asset inventory CSV). One rule at the top of the St. Louis policy, NAC-UNTRUSTED-MAC-DROP, drops anything in the OT Zone whose MAC is NOT on that list. Plug in an unknown laptop and it gets an address but cannot talk to a PLC, SCADA or the internet; every known device carries on. Each drop is counted on the rule.",
+   "tests": [
+    {
+     "id": "M01",
+     "from": "l1-hmi-01",
+     "to": "l1-plc-01",
+     "port": 502,
+     "kind": "nac",
+     "expect": "ALLOW",
+     "rule": "PLANT-HMI1-PLC1 (MAC trusted, NAC rule skipped)",
+     "story": "Known HMI (MAC on the trusted list) still polls its PLC on Modbus 502",
+     "policy": "Security",
+     "group": "Trusted MAC",
+     "nac_rule": "NAC-UNTRUSTED-MAC-DROP",
+     "chain": [
+      [
+       "Security",
+       "PLANT-HMI1-PLC1 (MAC trusted, NAC rule skipped)"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "M02",
+     "from": "ot-rogue-01",
+     "to": "l1-plc-01",
+     "port": 502,
+     "kind": "nac",
+     "expect": "NAC DROP",
+     "rule": "NAC-UNTRUSTED-MAC-DROP",
+     "story": "Unknown device on the same OT VLAN tries Modbus to the PLC: dropped because its MAC is not trusted",
+     "policy": "Security",
+     "group": "Untrusted MAC",
+     "nac_rule": "NAC-UNTRUSTED-MAC-DROP",
+     "chain": [
+      [
+       "Security",
+       "NAC-UNTRUSTED-MAC-DROP"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "M03",
+     "from": "ot-rogue-01",
+     "to": "stl-scada-01",
+     "port": 4840,
+     "kind": "nac",
+     "expect": "NAC DROP",
+     "rule": "NAC-UNTRUSTED-MAC-DROP",
+     "story": "Unknown device tries OPC UA on the SCADA server: dropped",
+     "policy": "Security",
+     "group": "Untrusted MAC",
+     "nac_rule": "NAC-UNTRUSTED-MAC-DROP",
+     "chain": [
+      [
+       "Security",
+       "NAC-UNTRUSTED-MAC-DROP"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    },
+    {
+     "id": "M04",
+     "from": "ot-rogue-01",
+     "to": "8.8.8.8",
+     "port": "",
+     "kind": "nac",
+     "expect": "NAC DROP",
+     "rule": "NAC-UNTRUSTED-MAC-DROP",
+     "story": "Unknown device tries the internet: dropped before any other rule",
+     "policy": "Security",
+     "group": "Untrusted MAC",
+     "nac_rule": "NAC-UNTRUSTED-MAC-DROP",
+     "chain": [
+      [
+       "Security",
+       "NAC-UNTRUSTED-MAC-DROP"
+      ],
+      [
+       "Forwarding",
+       "Local: the ZTB routes between its own VLANs"
+      ]
+     ],
+     "via": "Local"
+    }
+   ]
+  }
+ ],
+ "dhcp": {
+  "hosts": [
+   {
+    "host": "dal-web01",
+    "site": "DAL",
+    "vlan": 20,
+    "mode": "Relay to 10.0.100.100 (DC1 Windows)",
+    "expect": "/32"
+   },
+   {
+    "host": "dal-testrelay",
+    "site": "DAL",
+    "vlan": 70,
+    "mode": "Relay to 10.0.100.100",
+    "expect": "/32"
+   },
+   {
+    "host": "dal-scada-01",
+    "site": "DAL",
+    "vlan": 30,
+    "mode": "ZTB server (DAL-PLANT-DHCP-SERVER)",
+    "expect": "/32"
+   },
+   {
+    "host": "dal-ews-01",
+    "site": "DAL",
+    "vlan": 30,
+    "mode": "ZTB server",
+    "expect": "/32"
+   },
+   {
+    "host": "dal-l1-hmi-01",
+    "site": "DAL",
+    "vlan": 50,
+    "mode": "ZTB server",
+    "expect": "/32"
+   },
+   {
+    "host": "dal-l1-plc-01",
+    "site": "DAL",
+    "vlan": 50,
+    "mode": "ZTB server, reserved + micro-subnet",
+    "expect": "/28"
+   },
+   {
+    "host": "dal-l1-plc-02",
+    "site": "DAL",
+    "vlan": 50,
+    "mode": "ZTB server, reserved + micro-subnet",
+    "expect": "/28"
+   },
+   {
+    "host": "dal-iot-cam-01",
+    "site": "DAL",
+    "vlan": 60,
+    "mode": "ZTB server",
+    "expect": "/32"
+   },
+   {
+    "host": "it-endpoint-stl-01",
+    "site": "STL01",
+    "vlan": 20,
+    "mode": "ZTB server",
+    "expect": "/32"
+   },
+   {
+    "host": "stl-scada-01",
+    "site": "STL01",
+    "vlan": 30,
+    "mode": "ZTB server",
+    "expect": "/32"
+   },
+   {
+    "host": "stl-guest-01",
+    "site": "STL01",
+    "vlan": 40,
+    "mode": "ZTB server (Guest Zone)",
+    "expect": "/32"
+   },
+   {
+    "host": "l1-plc-01",
+    "site": "STL01",
+    "vlan": 60,
+    "mode": "Static endpoint, micro-subnet /28",
+    "expect": "/28"
+   }
+  ]
+ },
+ "killswitch": {
+  "settle": 45,
+  "max_minutes": 5,
+  "sites": {
+   "STL01": {
+    "label": "St. Louis plant",
+    "tests": [
+     "T01",
+     "T07",
+     "T08",
+     "T13",
+     "T16",
+     "T19",
+     "T21"
+    ]
+   },
+   "DAL": {
+    "label": "Dallas plant",
+    "tests": [
+     "P01",
+     "P05",
+     "P06",
+     "P08",
+     "P10",
+     "P13"
+    ]
+   }
+  },
+  "decoy": {
+   "site": "STL01",
+   "attacker_host": "it-endpoint-stl-01",
+   "decoy_ip": "10.10.60.100",
+   "port": 445,
+   "tests": [
+    "T01",
+    "T07",
+    "T08",
+    "T13",
+    "T16",
+    "T19",
+    "T21"
+   ]
+  },
+  "levels": {
+   "yellow": "Block remote admin (SSH/RDP/SMB) into OT. Production keeps running.",
+   "orange": "Yellow, plus isolate IT from OT completely.",
+   "red": "Full plant lockdown: every flow through the ZTB drops. Peers inside a /28 cell keep talking (L2)."
+  }
+ },
+ "spoof": {
+  "tests": [
+   {
+    "id": "X01",
+    "from": "ot-rogue-01",
+    "to": "l2-plc-01",
+    "port": 502,
+    "kind": "tcp",
+    "expect": "ALLOW",
+    "rule": "PLANT-HMI2-PLC2",
+    "story": "Blast radius: the clone gets only what the real HMI had - Modbus to its own Line 2 PLC",
+    "policy": "Security",
+    "group": "Spoofed MAC: the attacker unplugs the Line 2 HMI and clones its MAC",
+    "spoof": true,
+    "chain": [
+     [
+      "Security",
+      "PLANT-HMI2-PLC2"
+     ],
+     [
+      "Forwarding",
+      "Local: the ZTB routes between its own VLANs"
+     ]
+    ],
+    "via": "Local"
+   },
+   {
+    "id": "X02",
+    "from": "ot-rogue-01",
+    "to": "l1-plc-01",
+    "port": 502,
+    "kind": "tcp",
+    "expect": "BLOCK",
+    "rule": "PLANT-OT-EW-DROP",
+    "story": "The clone cannot touch the Line 1 PLCs",
+    "policy": "Security",
+    "group": "Spoofed MAC: the attacker unplugs the Line 2 HMI and clones its MAC",
+    "spoof": true,
+    "chain": [
+     [
+      "Security",
+      "PLANT-OT-EW-DROP"
+     ]
+    ],
+    "via": "Local"
+   },
+   {
+    "id": "X03",
+    "from": "ot-rogue-01",
+    "to": "stl-scada-01",
+    "port": 4840,
+    "kind": "tcp",
+    "expect": "BLOCK",
+    "rule": "PLANT-OT-EW-DROP",
+    "story": "The clone cannot reach SCADA",
+    "policy": "Security",
+    "group": "Spoofed MAC: the attacker unplugs the Line 2 HMI and clones its MAC",
+    "spoof": true,
+    "chain": [
+     [
+      "Security",
+      "PLANT-OT-EW-DROP"
+     ]
+    ],
+    "via": "Local"
+   },
+   {
+    "id": "X04",
+    "from": "ot-rogue-01",
+    "to": "8.8.8.8",
+    "port": "",
+    "kind": "ping",
+    "expect": "BLOCK",
+    "rule": "PLANT-OT-NO-INET",
+    "story": "The clone cannot reach the internet (no C2 path out)",
+    "policy": "Security",
+    "group": "Spoofed MAC: the attacker unplugs the Line 2 HMI and clones its MAC",
+    "spoof": true,
+    "chain": [
+     [
+      "Security",
+      "PLANT-OT-NO-INET"
+     ]
+    ],
+    "via": "Local"
+   }
+  ],
+  "hmi": "l2-hmi-01",
+  "hmi_mac": "BC:24:11:5A:3C:7A"
+ },
+ "objectives": [
+  {
+   "id": "o1",
+   "n": 1,
+   "title": "Reduce lateral movement",
+   "short": "Lateral movement",
+   "before": "One infected laptop or rogue device reaches every PLC on a flat plant network.",
+   "after": "Every device is its own /32 (or a /28 cell). Only need-based flows pass; unknown MACs are dropped; one click locks the plant down.",
+   "hero": [
+    "T01",
+    "T02",
+    "T18",
+    "M02"
+   ],
+   "frameworks": [
+    "IEC 62443-3-3 SR 5.1 network segmentation",
+    "NIST CSF 2.0 PR.IR-01"
+   ],
+   "metric": "blocked",
+   "spoof": true,
+   "go": "scen:stl"
+  },
+  {
+   "id": "o2",
+   "n": 2,
+   "title": "Secure 3rd-party and server access",
+   "short": "3rd-party access",
+   "before": "Vendors share a VPN account into the plant; the VPN login page sits on the internet.",
+   "after": "Vendors sign in through Zscaler and get a recorded session to Line 1 only. Nothing at the plant listens on the internet.",
+   "hero": [
+    "O09",
+    "O04",
+    "B06",
+    "B07"
+   ],
+   "frameworks": [
+    "IEC 62443-3-3 SR 1.13 access via untrusted networks",
+    "NIST CSF 2.0 PR.AA-05"
+   ],
+   "metric": "ports",
+   "go": "scen:dark"
+  },
+  {
+   "id": "o3",
+   "n": 3,
+   "title": "Secure user traffic from factories",
+   "short": "User traffic",
+   "before": "Plant users and guests share the same flat network and the same internet breakout.",
+   "after": "Users reach apps by name over ZPA and the internet through ZIA; shadow AI is blocked; guests get the internet and nothing else.",
+   "hero": [
+    "Z02",
+    "I05",
+    "I07",
+    "G06"
+   ],
+   "frameworks": [
+    "NIST CSF 2.0 PR.AA-05",
+    "NIST CSF 2.0 DE.CM-01"
+   ],
+   "metric": "passed",
+   "go": "scen:inet"
+  },
+  {
+   "id": "o4",
+   "n": 4,
+   "title": "Secure OT traffic in and out of the factory",
+   "short": "OT in/out",
+   "before": "Cameras, printers and PLCs can talk to anything on the internet without anyone knowing.",
+   "after": "Each device type reaches only its vendor cloud. PLCs have no internet at all. Sanctioned countries are blocked.",
+   "hero": [
+    "I03",
+    "I04",
+    "I09",
+    "I10"
+   ],
+   "frameworks": [
+    "IEC 62443-3-3 SR 5.2 zone boundary protection",
+    "NIST CSF 2.0 PR.IR-01"
+   ],
+   "metric": "passed",
+   "go": "scen:inet"
+  }
+ ],
+ "killchain": [
+  {
+   "id": "recon",
+   "label": "Reconnaissance",
+   "zone": "IT",
+   "how": "Hide apps, broker connections: the plant WAN shows nothing",
+   "tests": [
+    "O04",
+    "O05"
+   ]
+  },
+  {
+   "id": "access",
+   "label": "Initial access",
+   "zone": "IT",
+   "how": "No VPN to exploit; vendors via PRA; inline web security",
+   "tests": [
+    "O09",
+    "I07"
+   ]
+  },
+  {
+   "id": "c2",
+   "label": "Establish C2 / persistence",
+   "zone": "IT",
+   "how": "Devices reach only their vendor cloud; no path out for PLCs",
+   "tests": [
+    "I04",
+    "I09"
+   ]
+  },
+  {
+   "id": "lateral",
+   "label": "Lateral movement",
+   "zone": "IT",
+   "how": "Device segmentation: IT cannot reach OT, lines cannot reach each other",
+   "tests": [
+    "T18",
+    "T02"
+   ]
+  },
+  {
+   "id": "otrecon",
+   "label": "OT reconnaissance",
+   "zone": "OT",
+   "how": "Unknown devices are dropped; same-VLAN peers stay isolated",
+   "tests": [
+    "M03",
+    "T06"
+   ]
+  },
+  {
+   "id": "impact",
+   "label": "OT impact",
+   "zone": "OT",
+   "how": "No arbitrary writes to PLCs; a decoy touch trips the kill switch",
+   "tests": [
+    "M02",
+    "T04"
+   ]
+  }
+ ],
+ "policies": {
+  "order": "Site rules are evaluated first, then Template, then Global, then the System defaults (allow). A site that ends with its own deny never reaches Template/Global for lateral traffic.",
+  "security": [
+   {
+    "scope": "Global (every site)",
+    "cols": [
+     "#",
+     "Rule",
+     "Source",
+     "Destination",
+     "Ports",
+     "Action",
+     "Why"
+    ],
+    "rows": [
+     [
+      "1",
+      "GLOBAL-ALLOW-DNS-NTP",
+      "Private Subnets",
+      "Private Subnets",
+      "PORT-DNS-NTP (53, udp 123)",
+      "Accept",
+      "Infrastructure always works: DNS and NTP to internal resolvers"
+     ],
+     [
+      "2",
+      "GLOBAL-BLOCK-LEGACY-LATERAL",
+      "Private Subnets",
+      "Private Subnets",
+      "PORT-LEGACY-LATERAL (SMB, NetBIOS, RPC, LLMNR, Telnet, FTP, TFTP)",
+      "Drop",
+      "Ransomware spreads over these; block them between internal hosts at every site"
+     ],
+     [
+      "3",
+      "GLOBAL-BLOCK-RDP-LATERAL",
+      "Private Subnets",
+      "Private Subnets",
+      "3389",
+      "Drop",
+      "No lateral RDP anywhere"
+     ]
+    ]
+   },
+   {
+    "scope": "Template: VB ZT 600 Standalone Local DHCP Server (STL01, NYC)",
+    "cols": [
+     "#",
+     "Rule",
+     "Zones",
+     "Source -> Destination",
+     "Ports",
+     "Action",
+     "Why"
+    ],
+    "rows": [
+     [
+      "1",
+      "TPL-ALL-TO-GUEST-DROP",
+      "any -> Guest Zone",
+      "All -> All",
+      "any",
+      "Drop",
+      "Nothing may start a session into the guest network"
+     ],
+     [
+      "2",
+      "TPL-GUEST-ZPA-DROP",
+      "Guest Zone -> any",
+      "All -> All ZPA App Segments",
+      "any",
+      "Drop",
+      "Guests never reach private apps"
+     ],
+     [
+      "3",
+      "TPL-GUEST-INTERNET-ALLOW",
+      "Guest Zone -> any",
+      "All -> NOT Private Subnets",
+      "any",
+      "Accept",
+      "Guests get internet"
+     ],
+     [
+      "4",
+      "TPL-GUEST-ALL-DROP",
+      "Guest Zone -> any",
+      "All -> All",
+      "any",
+      "Drop",
+      "...and nothing else"
+     ]
+    ]
+   },
+   {
+    "scope": "Site: STL01 St. Louis plant",
+    "cols": [
+     "#",
+     "Rule",
+     "Source",
+     "Destination",
+     "Ports",
+     "Action",
+     "Kill switch",
+     "Why"
+    ],
+    "rows": [
+     [
+      "1",
+      "Local_Int_GUEST-DROP",
+      "Local interface IPs",
+      "10.10.40.0/24 (dst zone Guest)",
+      "All",
+      "Drop",
+      "",
+      "Guest copy of the template set (site level, evaluated first)"
+     ],
+     [
+      "2",
+      "GUEST_ZPA-DROP",
+      "Guest Zone",
+      "All ZPA App Segments",
+      "All",
+      "Drop",
+      "",
+      "Guests never reach private apps"
+     ],
+     [
+      "3",
+      "GUEST_Internet-ALLOW",
+      "Guest Zone",
+      "NOT Private Subnets",
+      "All",
+      "Accept",
+      "",
+      "Guests get internet"
+     ],
+     [
+      "4",
+      "GUEST_All-DROP",
+      "Guest Zone",
+      "All",
+      "All",
+      "Drop",
+      "",
+      "Guests reach nothing internal"
+     ],
+     [
+      "5",
+      "All_GUEST-DROP",
+      "All",
+      "Guest Zone",
+      "All",
+      "Drop",
+      "",
+      "Nothing internal reaches guests"
+     ],
+     [
+      "6",
+      "KS-YELLOW-BLOCK-REMOTE-ADMIN",
+      "All",
+      "NET-OT-ALL",
+      "SVC-REMOTE-ADMIN (SSH, RDP, 445)",
+      "Drop",
+      "yellow",
+      "Yellow: stop remote admin into OT"
+     ],
+     [
+      "7",
+      "KS-ORANGE-BLOCK-REMOTE-ADMIN",
+      "All",
+      "NET-OT-ALL",
+      "SVC-REMOTE-ADMIN",
+      "Drop",
+      "orange",
+      "Orange repeats it (levels are not cumulative)"
+     ],
+     [
+      "8",
+      "KS-ORANGE-ISOLATE-IT-FROM-OT",
+      "NET-IT-VLAN20",
+      "NET-OT-ALL",
+      "All",
+      "Drop",
+      "orange",
+      "Orange: cut IT off from OT"
+     ],
+     [
+      "9",
+      "KS-RED-PLANT-LOCKDOWN",
+      "All",
+      "All",
+      "All",
+      "Drop",
+      "red",
+      "Red: full lockdown"
+     ],
+     [
+      "10",
+      "KS-DECOY-TRAP",
+      "All",
+      "NET-DECOY-OT (10.10.60.100)",
+      "All",
+      "Accept",
+      "",
+      "Lets an attacker reach the decoy so the decoy can trip Red"
+     ],
+     [
+      "11",
+      "PLANT-DNS-TO-ZTB",
+      "All",
+      "Local interface IPs",
+      "PORT-DNS",
+      "Accept",
+      "",
+      "Devices keep DNS under the drops below"
+     ],
+     [
+      "12",
+      "PLANT-HMI1-PLC1",
+      "GRP-HMI-LINE1",
+      "GRP-PLC-LINE1",
+      "SVC-MODBUS 502",
+      "Accept",
+      "",
+      "Line 1 HMI reads only Line 1 PLCs"
+     ],
+     [
+      "13",
+      "PLANT-HMI2-PLC2",
+      "GRP-HMI-LINE2",
+      "GRP-PLC-LINE2",
+      "SVC-MODBUS",
+      "Accept",
+      "",
+      "Line 2 HMI reads only Line 2 PLCs"
+     ],
+     [
+      "14",
+      "PLANT-SCADA-PLC",
+      "GRP-SCADA",
+      "GRP-PLC-ALL",
+      "SVC-MODBUS",
+      "Accept",
+      "",
+      "SCADA (L3) polls all PLCs"
+     ],
+     [
+      "15",
+      "PLANT-HIST-SCADA",
+      "GRP-HISTORIAN",
+      "GRP-SCADA",
+      "SVC-OPCUA 4840",
+      "Accept",
+      "",
+      "Historian pulls from SCADA"
+     ],
+     [
+      "16",
+      "PLANT-EWS-PLC-MODBUS",
+      "GRP-ENGWS",
+      "GRP-PLC-ALL",
+      "SVC-MODBUS",
+      "Accept",
+      "",
+      "Engineering WS reads PLCs"
+     ],
+     [
+      "17",
+      "PLANT-EWS-PLC-SSH",
+      "GRP-ENGWS",
+      "GRP-PLC-ALL",
+      "SSH",
+      "Accept",
+      "",
+      "Engineering WS programs PLCs"
+     ],
+     [
+      "18",
+      "PLANT-EWS-HMI-SSH",
+      "GRP-ENGWS",
+      "GRP-HMI-ALL",
+      "SSH",
+      "Accept",
+      "",
+      "Engineering WS manages HMIs"
+     ],
+     [
+      "19",
+      "PLANT-IT-HIST",
+      "NET-IT-VLAN20",
+      "GRP-HISTORIAN",
+      "PORT-HTTPS",
+      "Accept",
+      "",
+      "The only IT to OT flow: historian dashboard"
+     ],
+     [
+      "20",
+      "PLANT-IT-PRINTER",
+      "NET-IT-VLAN20",
+      "GRP-PRINTER",
+      "SVC-JETDIRECT 9100",
+      "Accept",
+      "",
+      "IT prints labels"
+     ],
+     [
+      "21",
+      "PLANT-CAM-CLOUD",
+      "GRP-CAMERA",
+      "DOM-CAMERA-CLOUD (verkada.com, *.verkada.com)",
+      "PORT-HTTPS",
+      "Accept",
+      "",
+      "Camera reaches its vendor cloud only"
+     ],
+     [
+      "22",
+      "PLANT-L3-PATCH",
+      "NET-OT-VLAN30",
+      "NET-PATCH-REPO (FQDN in a Network object)",
+      "PORT-HTTPS",
+      "Accept",
+      "",
+      "Superseded by 23 (network FQDN does not follow CDN IPs)"
+     ],
+     [
+      "23",
+      "PLANT-L3-PATCH-DOMAIN",
+      "NET-OT-VLAN30",
+      "DOM-PATCH-REPO (deb.debian.org)",
+      "PORT-HTTPS",
+      "Accept",
+      "",
+      "L3 servers reach only the patch repo"
+     ],
+     [
+      "24",
+      "PLANT-PRINTER-CLOUD",
+      "GRP-PRINTER",
+      "DOM-PRINTER-CLOUD (hpsmart.com, hpeprint.com + subdomains)",
+      "PORT-HTTPS",
+      "Accept",
+      "",
+      "Printer reaches HP cloud print / firmware only"
+     ],
+     [
+      "25",
+      "PLANT-OT-NO-INET",
+      "NET-OT-ALL",
+      "NOT Private Subnets",
+      "All",
+      "Drop",
+      "",
+      "OT has no internet"
+     ],
+     [
+      "26",
+      "PLANT-IOT-NO-INET",
+      "NET-IOT",
+      "NOT Private Subnets",
+      "All",
+      "Drop",
+      "",
+      "IoT has no internet (the two vendor-cloud rules above are the exceptions)"
+     ],
+     [
+      "27",
+      "PLANT-OT-EW-DROP",
+      "NET-OT-ALL",
+      "NET-OT-ALL",
+      "All",
+      "Drop",
+      "",
+      "Everything else inside OT is denied, even on the same VLAN"
+     ],
+     [
+      "28",
+      "PLANT-IT-TO-OT-DROP",
+      "NET-IT-VLAN20",
+      "NET-OT-ALL",
+      "All",
+      "Drop",
+      "",
+      "IT cannot reach OT"
+     ],
+     [
+      "29",
+      "PLANT-OT-TO-IT-DROP",
+      "NET-OT-ALL",
+      "NET-IT-VLAN20",
+      "All",
+      "Drop",
+      "",
+      "OT cannot reach IT"
+     ],
+     [
+      "30",
+      "PLANT-IT-TO-IOT-DROP",
+      "NET-IT-VLAN20",
+      "NET-IOT",
+      "All",
+      "Drop",
+      "",
+      "IT cannot browse IoT"
+     ],
+     [
+      "31",
+      "PLANT-IOT-TO-PRIV-DROP",
+      "NET-IOT",
+      "Private Subnets",
+      "All",
+      "Drop",
+      "",
+      "IoT cannot reach anything internal"
+     ],
+     [
+      "32",
+      "Deny-All-EW-STL01",
+      "LAN Zone",
+      "LAN Zone",
+      "All",
+      "Reject",
+      "",
+      "Site-wide default deny for east-west"
+     ],
+     [
+      "-",
+      "System-Allow-Local-Traffic / System-All-Networks",
+      "",
+      "",
+      "",
+      "Accept",
+      "",
+      "Built-in defaults (after Template and Global)"
+     ]
+    ]
+   },
+   {
+    "scope": "Site: ZTB-US-DAL Dallas plant + role-based VLAN 20",
+    "cols": [
+     "#",
+     "Rule",
+     "Source",
+     "Destination",
+     "Ports",
+     "Action",
+     "Kill switch",
+     "Why"
+    ],
+    "rows": [
+     [
+      "1",
+      "DAL-PLANT-KS-YELLOW-REMOTE-ADMIN",
+      "NET-DAL-ALL",
+      "NET-DAL-OT",
+      "SVC-REMOTE-ADMIN",
+      "Drop",
+      "yellow",
+      "Yellow: no remote admin into OT"
+     ],
+     [
+      "2",
+      "DAL-PLANT-KS-ORANGE-REMOTE-ADMIN",
+      "NET-DAL-ALL",
+      "NET-DAL-OT",
+      "SVC-REMOTE-ADMIN",
+      "Drop",
+      "orange",
+      "Orange repeats it"
+     ],
+     [
+      "3",
+      "DAL-PLANT-KS-ORANGE-ISOLATE-IT",
+      "NET-DAL-IT",
+      "NET-DAL-OT",
+      "All",
+      "Drop",
+      "orange",
+      "Orange: cut IT off from OT"
+     ],
+     [
+      "4",
+      "DAL-PLANT-KS-RED-LOCKDOWN",
+      "NET-DAL-ALL",
+      "NET-DAL-ALL",
+      "All",
+      "Drop",
+      "red",
+      "Red: lockdown"
+     ],
+     [
+      "5",
+      "DAL-PLANT-DNS",
+      "NET-DAL-ALL",
+      "NET-DAL-DNS (10.0.100.100)",
+      "PORT-DNS",
+      "Accept",
+      "",
+      "Keep DNS to the DC resolver"
+     ],
+     [
+      "6",
+      "DAL-PLANT-HMI1-PLC1",
+      "GRP-DAL-HMI-LINE1",
+      "GRP-DAL-PLC-LINE1",
+      "SVC-MODBUS",
+      "Accept",
+      "",
+      "HMI reads its PLCs"
+     ],
+     [
+      "7",
+      "DAL-PLANT-SCADA-PLC",
+      "GRP-DAL-SCADA",
+      "GRP-DAL-PLC-LINE1",
+      "SVC-MODBUS",
+      "Accept",
+      "",
+      "SCADA polls PLCs"
+     ],
+     [
+      "8",
+      "DAL-PLANT-EWS-PLC-MODBUS",
+      "GRP-DAL-ENGWS",
+      "GRP-DAL-PLC-LINE1",
+      "SVC-MODBUS",
+      "Accept",
+      "",
+      "EWS reads PLCs"
+     ],
+     [
+      "9",
+      "DAL-PLANT-EWS-OT-SSH",
+      "GRP-DAL-ENGWS",
+      "NET-DAL-OT",
+      "SSH",
+      "Accept",
+      "",
+      "EWS manages OT devices"
+     ],
+     [
+      "10",
+      "DAL-PLANT-IT-SCADA-OPCUA",
+      "NET-DAL-IT",
+      "GRP-DAL-SCADA",
+      "SVC-OPCUA",
+      "Accept",
+      "",
+      "The one IT to OT flow"
+     ],
+     [
+      "11",
+      "DAL-PLANT-CAM-CLOUD",
+      "GRP-DAL-CAMERA",
+      "NOT Private Subnets",
+      "PORT-HTTPS",
+      "Accept",
+      "",
+      "Camera to vendor cloud"
+     ],
+     [
+      "12",
+      "DAL-PLANT-OT-NO-INET",
+      "NET-DAL-OT",
+      "NOT Private Subnets",
+      "All",
+      "Drop",
+      "",
+      "OT has no internet"
+     ],
+     [
+      "13",
+      "DAL-PLANT-IOT-NO-INET",
+      "NET-DAL-IOT",
+      "NOT Private Subnets",
+      "All",
+      "Drop",
+      "",
+      "IoT has no internet"
+     ],
+     [
+      "14",
+      "DAL-PLANT-OT-EW-DROP",
+      "NET-DAL-OT",
+      "NET-DAL-OT",
+      "All",
+      "Drop",
+      "",
+      "Everything else inside OT is denied"
+     ],
+     [
+      "15",
+      "DAL-PLANT-IT-TO-OT-DROP",
+      "NET-DAL-IT",
+      "NET-DAL-OT",
+      "All",
+      "Drop",
+      "",
+      "IT cannot reach OT"
+     ],
+     [
+      "16",
+      "DAL-PLANT-OT-TO-IT-DROP",
+      "NET-DAL-OT",
+      "NET-DAL-IT",
+      "All",
+      "Drop",
+      "",
+      "OT cannot reach IT"
+     ],
+     [
+      "17",
+      "DAL-PLANT-IT-TO-IOT-DROP",
+      "NET-DAL-IT",
+      "NET-DAL-IOT",
+      "All",
+      "Drop",
+      "",
+      "IT cannot browse IoT"
+     ],
+     [
+      "18",
+      "DAL-PLANT-IOT-TO-PRIV-DROP",
+      "NET-DAL-IOT",
+      "Private Subnets",
+      "All",
+      "Drop",
+      "",
+      "IoT reaches nothing internal"
+     ],
+     [
+      "19",
+      "DAL-KS-YELLOW-BLOCK-REMOTE-ADMIN",
+      "NET-DAL-ALL",
+      "GRP-DAL-IOT",
+      "SVC-REMOTE-ADMIN",
+      "Reject",
+      "yellow",
+      "Older VLAN 20 kill-switch tier"
+     ],
+     [
+      "20",
+      "DAL-KS-RED-LOCKDOWN",
+      "NET-DAL-ALL",
+      "NET-DAL-ALL",
+      "All",
+      "Reject",
+      "red",
+      "Older VLAN 20 red tier"
+     ],
+     [
+      "21",
+      "DAL-IOT-TO-WEB-TELEMETRY",
+      "GRP-DAL-IOT",
+      "GRP-DAL-WEB",
+      "HTTP",
+      "Accept",
+      "",
+      "IoT telemetry to the web tier"
+     ],
+     [
+      "22",
+      "DAL-WEB-POLL-IOT",
+      "GRP-DAL-WEB",
+      "GRP-DAL-IOT",
+      "8080",
+      "Accept",
+      "",
+      "Web polls IoT API"
+     ],
+     [
+      "23",
+      "DAL-JUMP-SSH",
+      "GRP-DAL-JUMP",
+      "GRP-DAL-VLAN20-HOSTS",
+      "SSH",
+      "Accept",
+      "",
+      "Jump host administers VLAN 20"
+     ],
+     [
+      "24",
+      "Protocol Block",
+      "Lab-IOT (tag)",
+      "Lab-IOT (tag)",
+      "3389",
+      "Reject",
+      "",
+      "No RDP between IoT (tag-based)"
+     ],
+     [
+      "25",
+      "Lab-Trusted",
+      "lab-trusted (tag)",
+      "lab-trusted (tag)",
+      "All",
+      "Accept",
+      "",
+      "Explicitly trusted pair"
+     ],
+     [
+      "26",
+      "Lab-EW-Block",
+      "Lab-IOT (tag)",
+      "Lab-IOT (tag)",
+      "All",
+      "Reject",
+      "",
+      "IoT to IoT lateral blocked"
+     ],
+     [
+      "27",
+      "DAL-DENY-ALL-EW",
+      "NET-DAL-ALL",
+      "GRP-DAL-VLAN20-HOSTS",
+      "All",
+      "Reject",
+      "",
+      "Default deny on VLAN 20"
+     ]
+    ]
+   },
+   {
+    "scope": "ZIA (Zscaler cloud, lab locations)",
+    "cols": [
+     "#",
+     "Rule",
+     "Where",
+     "Match",
+     "Action",
+     "Why"
+    ],
+    "rows": [
+     [
+      "FW 4",
+      "LAB-GEO-BLOCK-RU-KP-CN",
+      "Firewall Filtering",
+      "Destination country: Russia, North Korea, China",
+      "Block/Reset",
+      "No traffic to sanctioned or high-risk countries, whatever the app"
+     ],
+     [
+      "SaaS 1",
+      "LAB-AI-BLOCK-DEEPSEEK",
+      "SaaS Application Policy > AI & ML",
+      "DeepSeek (all 11 app variants)",
+      "Block",
+      "Shadow AI gets a block page; ChatGPT and Gemini stay allowed"
+     ],
+     [
+      "URL",
+      "LAB-BRANCH-BLOCK-GAMBLING",
+      "URL Filtering",
+      "Gambling category",
+      "Block",
+      "Branch users get the Zscaler block page"
+     ]
+    ]
+   }
+  ],
+  "forwarding": [
+   {
+    "scope": "STL01 forwarding",
+    "cols": [
+     "#",
+     "Rule",
+     "Source",
+     "Destination",
+     "Method",
+     "Why"
+    ],
+    "rows": [
+     [
+      "1",
+      "Zoom-Direct-Breakout",
+      "ZTB Network",
+      "Zoom-Required-FQDNs / IPs (Zoom ports)",
+      "LAN/WAN ge5 direct",
+      "Real-time media skips the proxy (objects synced from Zoom's list)"
+     ],
+     [
+      "2",
+      "Guest-Direct-Internet",
+      "10.10.40.0/24",
+      "NOT Private Subnets",
+      "LAN/WAN ge5 direct",
+      "Guests break out locally, not through ZIA"
+     ],
+     [
+      "3",
+      "Default-ZPA-PBR",
+      "ZTB Network",
+      "All ZPA App Segments",
+      "ZPA",
+      "Private apps by FQDN go to ZPA"
+     ],
+     [
+      "4",
+      "RT-to-DC",
+      "10.10.80.0/24 (RT-LEGACY), VLAN 50 cameras, VLAN 70 phones",
+      "10.0.110.0/24, 10.0.120.0/24",
+      "Routed Tunnel",
+      "Legacy app (VLAN 110) and voice (VLAN 120): things ZPA cannot carry"
+     ],
+     [
+      "5",
+      "RT-to-DAL",
+      "10.10.80.0/24",
+      "10.20.80.0/24",
+      "Routed Tunnel",
+      "Plant to plant via the RT hub (hub-and-spoke)"
+     ],
+     [
+      "6",
+      "Default-App-Segment-PBR",
+      "Local interface IPs",
+      "All ZPA App Segments (53, 67)",
+      "ZPA",
+      "The ZTB's own DNS/DHCP to private servers"
+     ],
+     [
+      "7",
+      "Default ZScaler Rule",
+      "All",
+      "Zscaler IPs",
+      "LAN/WAN",
+      "Reach the Zscaler cloud itself"
+     ],
+     [
+      "8",
+      "Default ZIA Rule",
+      "ZTB Network",
+      "NOT Private Subnets",
+      "ZIA-DTLS",
+      "All other internet goes through ZIA"
+     ]
+    ]
+   },
+   {
+    "scope": "DAL forwarding",
+    "cols": [
+     "#",
+     "Rule",
+     "Source",
+     "Destination",
+     "Method",
+     "Why"
+    ],
+    "rows": [
+     [
+      "1",
+      "Bypass ZTE",
+      "All",
+      "bypass-domain, ByPass FQDN (Webex, Zoom)",
+      "LAN/WAN ge2 direct",
+      "SaaS bypass"
+     ],
+     [
+      "2",
+      "RT-to-STL",
+      "10.20.80.0/24",
+      "10.10.80.0/24",
+      "Routed Tunnel",
+      "Site to site"
+     ],
+     [
+      "3",
+      "RT-to-DC",
+      "10.20.80.0/24",
+      "10.0.110.0/24, 10.0.120.0/24",
+      "Routed Tunnel",
+      "To the DC"
+     ],
+     [
+      "4",
+      "Default-ZPA-PBR",
+      "ZTB Network",
+      "All ZPA App Segments",
+      "ZPA",
+      "Private apps"
+     ],
+     [
+      "5",
+      "Default-App-Segment-PBR",
+      "Local interface IPs",
+      "All ZPA App Segments (53, 67)",
+      "ZPA",
+      "ZTB's own DNS/DHCP"
+     ],
+     [
+      "6",
+      "Default ZScaler Rule",
+      "All",
+      "Zscaler IPs",
+      "LAN/WAN",
+      ""
+     ],
+     [
+      "7",
+      "Default ZIA Rule",
+      "ZTB Network",
+      "NOT Private Subnets",
+      "ZIA-DTLS",
+      "Internet through ZIA"
+     ]
+    ]
+   }
+  ],
+  "dns": [
+   {
+    "scope": "STL01 DNS",
+    "cols": [
+     "#",
+     "Rule",
+     "Source",
+     "Domains",
+     "Action",
+     "Why"
+    ],
+    "rows": [
+     [
+      "1",
+      "Guest_Internal_DNS_Reject",
+      "10.10.40.0/24",
+      "vbztbranch-domains (*.vbztbranch.us), All ZPA App Segments",
+      "Reject (5)",
+      "Guests cannot even learn internal names"
+     ],
+     [
+      "2",
+      "Guest_Public_DNS",
+      "10.10.40.0/24",
+      "All Domains",
+      "Redirect to WAN DNS",
+      "Guests resolve the internet with public DNS"
+     ],
+     [
+      "3",
+      "Guest_DNS_Reject",
+      "10.10.40.0/24",
+      "All Domains",
+      "Reject (5)",
+      "Fallback if WAN DNS fails"
+     ],
+     [
+      "4",
+      "Default Zscaler Domains",
+      "All",
+      "All Zscaler Domains",
+      "WAN DNS, cache high",
+      ""
+     ],
+     [
+      "5",
+      "Default ZPA DNS",
+      "All",
+      "All ZPA App Segments",
+      "ZPA DNS, cache low",
+      "App FQDNs get ZPA synthetic IPs"
+     ],
+     [
+      "6",
+      "Default DNS",
+      "All",
+      "All Domains",
+      "Private DNS (10.0.100.100)",
+      "Everything else to the corporate resolver"
+     ]
+    ]
+   },
+   {
+    "scope": "DAL DNS",
+    "cols": [
+     "#",
+     "Rule",
+     "Source",
+     "Domains",
+     "Action",
+     "Why"
+    ],
+    "rows": [
+     [
+      "1",
+      "Default Zscaler Domains",
+      "All",
+      "All Zscaler Domains",
+      "WAN DNS",
+      ""
+     ],
+     [
+      "2",
+      "Default ZPA DNS",
+      "All",
+      "All ZPA App Segments",
+      "ZPA DNS",
+      "App FQDNs get ZPA synthetic IPs"
+     ],
+     [
+      "3",
+      "Default DNS",
+      "All",
+      "All Domains",
+      "Private DNS",
+      ""
+     ]
+    ]
+   }
+  ],
+  "objects": {
+   "cols": [
+    "Object",
+    "Type",
+    "Members",
+    "Used for"
+   ],
+   "rows": [
+    [
+     "GRP-PLC-LINE1 / -LINE2 / -ALL",
+     "Device (dynamic, tags)",
+     "type:plc + line:1|2",
+     "Who is a PLC follows the tag, not the IP"
+    ],
+    [
+     "GRP-HMI-LINE1 / -LINE2 / -ALL",
+     "Device (dynamic)",
+     "type:hmi + line",
+     "HMI allows"
+    ],
+    [
+     "GRP-SCADA, GRP-HISTORIAN, GRP-ENGWS",
+     "Device (dynamic)",
+     "scada / historian / engws tags",
+     "L3 roles"
+    ],
+    [
+     "GRP-CAMERA, GRP-PRINTER",
+     "Device (dynamic)",
+     "camera / printer tags",
+     "IoT roles"
+    ],
+    [
+     "GRP-DAL-*",
+     "Device",
+     "dal-plc-line1, dal-hmi-line1, dal-scada, dal-engws, dal-camera",
+     "Dallas roles; follow a device from /32 to /28"
+    ],
+    [
+     "NET-OT-ALL",
+     "Network",
+     "10.10.30.0/24, 10.10.60.0/24",
+     "STL OT zone"
+    ],
+    [
+     "NET-IT-VLAN20 / NET-IOT",
+     "Network",
+     "10.10.20.0/24 / 10.10.50.0/24",
+     "STL IT / IoT"
+    ],
+    [
+     "NET-DAL-OT / -IT / -IOT / -ALL",
+     "Network",
+     "10.20.30+50 / 10.20.20 / 10.20.60 / 10.20.0.0/16",
+     "Dallas zones"
+    ],
+    [
+     "NET-DECOY-OT",
+     "Network",
+     "10.10.60.100/32",
+     "Kill-switch decoy"
+    ],
+    [
+     "DOM-PATCH-REPO",
+     "Domains",
+     "deb.debian.org",
+     "Patch repo (Domains object follows CDN IPs)"
+    ],
+    [
+     "DOM-CAMERA-CLOUD / DOM-PRINTER-CLOUD",
+     "Domains",
+     "verkada.com, *.verkada.com / hpsmart.com, *.hpsmart.com, hpeprint.com, *.hpeprint.com",
+     "Vendor cloud per device type (Domains objects follow the vendor's IPs)"
+    ],
+    [
+     "SVC-MODBUS / SVC-OPCUA / SVC-JETDIRECT",
+     "Port",
+     "tcp 502 / 4840 / 9100",
+     "Industrial protocols"
+    ],
+    [
+     "SVC-REMOTE-ADMIN",
+     "Port",
+     "SSH, RDP, tcp 445",
+     "Kill-switch tiers"
+    ],
+    [
+     "PORT-LEGACY-LATERAL",
+     "Port",
+     "445, 139, 137-138, 135, 5355, Telnet, FTP, 69",
+     "Global lateral block"
+    ],
+    [
+     "vbztbranch-domains",
+     "Domains",
+     "*.vbztbranch.us",
+     "Guest DNS reject"
+    ],
+    [
+     "Zoom-Required-IPs / -FQDNs",
+     "Network",
+     "synced from Zoom (ztb-zoom-sync)",
+     "Direct breakout"
+    ],
+    [
+     "core2core1",
+     "Network",
+     "10.0.110/24, 10.10.80/24, 10.20.80/24, 10.20.90/24, 10.20.60/24",
+     "BGP export list ZTB-DC-01 -> core"
+    ],
+    [
+     "RT SPOKE SUBNETS / DC RT SUBNETS",
+     "Network",
+     "10.10.80, 10.20.80, 10.20.90 / 10.0.110, 10.0.120",
+     "Routed-tunnel prefixes"
+    ]
+   ]
+  },
+  "ha": {
+   "cols": [
+    "Site",
+    "Template",
+    "Appliances",
+    "HA mode",
+    "State",
+    "Notes"
+   ],
+   "rows": [
+    [
+     "SFO",
+     "VBzt600-enhanced-ha-default",
+     "sfo-gw-01 (.181), sfo-gw-02 (.186) - physical ZT 600",
+     "Enhanced HA",
+     "Active / Standby on 8.3.0",
+     "Flapping fixed by removing Asset Manager from tracked services (no LAN cabled). Failover test needs a LAN on ge2."
+    ],
+    [
+     "STL01",
+     "VB ZT 600 Standalone Local DHCP Server",
+     "stl01-gw-st",
+     "Standalone",
+     "Online 8.3.0",
+     "Single appliance; ZTB is the DHCP server"
+    ],
+    [
+     "ZTB-US-DAL",
+     "vm-standalone-default-VB",
+     "ztb-us-dal-dallas02-gw-st (VM)",
+     "Standalone",
+     "Online 8.3.0",
+     "Mixed DHCP server + relay"
+    ],
+    [
+     "ZTB-DC-01",
+     "vm-standalone-default-VB",
+     "ztb-us-dc-datacenter01-gw-st (VM)",
+     "Standalone",
+     "Online 8.3.0",
+     "BGP to DC1 core (AS 65002 <-> 65001) and to the routed-tunnel hub (65003)"
+    ],
+    [
+     "DC hub",
+     "-",
+     "dc-ztb-hub-rt",
+     "Single hub",
+     "Online",
+     "Hub for routed tunnels (hub-and-spoke). A second hub in a cloud region is the redundancy step."
+    ],
+    [
+     "NYC",
+     "VB ZT 600 Standalone Local DHCP Server",
+     "nyc-gw-st",
+     "Planned: Enhanced HA",
+     "Pending activation",
+     "Not yet activated"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=OT decoy sensor -> ZTB kill-switch guard
+After=network-online.target decoy-routes.service
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/ot-decoy.env
+ExecStart=/usr/bin/python3 /usr/local/bin/ot-decoy.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

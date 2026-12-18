@@ -1,0 +1,14 @@
+[Unit]
+Description=ZTB kill-switch guard (detections -> Ransomware Kill Switch)
+After=network-online.target ztb-watch.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/ztb-watch
+EnvironmentFile=/opt/ztb-watch/.env
+ExecStart=/usr/bin/python3 -m ztbwatch.killswitch -c /opt/ztb-watch/config.yaml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

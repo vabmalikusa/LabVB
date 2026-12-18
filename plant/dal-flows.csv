@@ -1,0 +1,22 @@
+id,from,to,port,kind,expect,rule,what it proves
+P01,dal-l1-hmi-01,dal-l1-plc-01,502,tcp,ALLOW,DAL-PLANT-HMI1-PLC1,Line 1 HMI reads PLC 1 over Modbus (/32 to /32 crosses the ZTB)
+P02,dal-l1-hmi-01,dal-l1-plc-02,502,tcp,ALLOW,DAL-PLANT-HMI1-PLC1,Line 1 HMI reads PLC 2 over Modbus
+P03,dal-l1-hmi-01,dal-l1-plc-01,22,tcp,BLOCK,DAL-PLANT-OT-EW-DROP,The HMI gets Modbus only - no SSH to the PLC
+P04,dal-l1-plc-01,dal-l1-hmi-01,80,tcp,BLOCK,DAL-PLANT-OT-EW-DROP,A PLC cannot start sessions toward the HMI (same VLAN - /32 forces it through the ZTB)
+P05,dal-l1-plc-01,dal-l1-plc-02,502,tcp,ALLOW,MS28-L2,PLC to PLC inside the /28 micro-subnet is L2 (BLOCK while both were /32)
+P06,dal-scada-01,dal-l1-plc-01,502,tcp,ALLOW,DAL-PLANT-SCADA-PLC,SCADA (L3 VLAN 30) polls a Line 1 PLC (VLAN 50)
+P07,dal-scada-01,dal-l1-plc-01,22,tcp,BLOCK,DAL-PLANT-OT-EW-DROP,SCADA gets Modbus only
+P08,dal-ews-01,dal-l1-plc-01,22,tcp,ALLOW,DAL-PLANT-EWS-OT-SSH,Engineering workstation can SSH (program) a PLC
+P09,dal-ews-01,dal-l1-hmi-01,22,tcp,ALLOW,DAL-PLANT-EWS-OT-SSH,Engineering workstation can SSH the HMI
+P10,dal-ews-01,dal-l1-plc-02,502,tcp,ALLOW,DAL-PLANT-EWS-PLC-MODBUS,Engineering workstation reads a PLC
+P11,dal-scada-01,dal-ews-01,22,tcp,BLOCK,DAL-PLANT-OT-EW-DROP,L3 servers on the same VLAN 30 are isolated from each other (/32)
+P12,dal-l1-plc-01,dal-scada-01,4840,tcp,BLOCK,DAL-PLANT-OT-EW-DROP,A PLC cannot call up into L3
+P13,dal-web01,dal-scada-01,4840,tcp,ALLOW,DAL-PLANT-IT-SCADA-OPCUA,The one IT to OT flow: IT reads SCADA over OPC UA
+P14,dal-web01,dal-l1-plc-01,502,tcp,BLOCK,DAL-PLANT-IT-TO-OT-DROP,IT cannot reach a PLC (L4 to L1)
+P15,dal-scada-01,dal-web01,22,tcp,BLOCK,DAL-PLANT-OT-TO-IT-DROP,OT cannot reach IT
+P16,dal-web01,dal-iot-cam-01,80,tcp,BLOCK,DAL-PLANT-IT-TO-IOT-DROP,IT cannot browse the camera
+P17,dal-iot-cam-01,https://www.example.com/,443,https,ALLOW,DAL-PLANT-CAM-CLOUD,Camera reaches its vendor cloud
+P18,dal-iot-cam-01,dal-web01,22,tcp,BLOCK,DAL-PLANT-IOT-TO-PRIV-DROP,A camera cannot reach anything internal
+P19,dal-l1-plc-01,https://www.example.com/,443,https,BLOCK,DAL-PLANT-OT-NO-INET,PLCs have no internet
+P20,dal-scada-01,https://www.example.com/,443,https,BLOCK,DAL-PLANT-OT-NO-INET,L3 servers have no internet
+P21,dal-l1-plc-02,dal-l1-hmi-01,22,tcp,BLOCK,DAL-PLANT-OT-EW-DROP,From the /28 the HMI (/32) is only reachable via gateway .209 - still enforced

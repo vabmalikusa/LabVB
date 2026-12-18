@@ -1,0 +1,11 @@
+mac_address,ip_address,tags,segmentation_granularity(device/network/microsubnet),attr:manufacturer,attr:model,attr:category,attr:type,attr:operating_system,attr:domain
+BC:24:11:5A:1E:65,10.10.30.100,"scada,criticality:high,purdue:l3,line:all",device,,,OT,SCADA,,
+BC:24:11:5A:1E:66,10.10.30.101,"historian,criticality:medium,purdue:l3",device,,,OT,Historian,,
+BC:24:11:5A:1E:67,10.10.30.102,"engws,criticality:high,purdue:l3",device,,,OT,EngWS,,
+BC:24:11:5A:3C:6F,10.10.60.100,"plc-line1,criticality:high,purdue:l1,line:1",device,,,OT,PLC,,
+BC:24:11:5A:3C:70,10.10.60.101,"plc-line1,criticality:high,purdue:l1,line:1",device,,,OT,PLC,,
+BC:24:11:5A:3C:71,10.10.60.102,"hmi-line1,criticality:high,purdue:l2,line:1",device,,,OT,HMI,,
+BC:24:11:5A:3C:79,10.10.60.103,"plc-line2,criticality:high,purdue:l1,line:2",device,,,OT,PLC,,
+BC:24:11:5A:3C:7A,10.10.60.104,"hmi-line2,criticality:high,purdue:l2,line:2",device,,,OT,HMI,,
+BC:24:11:5A:32:83,10.10.50.101,"camera,criticality:medium,purdue:iot",device,,,IoT,Camera,,
+BC:24:11:5A:32:84,10.10.50.102,"printer,criticality:low,purdue:iot",device,,,IoT,Printer,,

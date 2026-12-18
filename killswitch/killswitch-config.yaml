@@ -1,0 +1,20 @@
+
+# --- kill-switch guard (ztb-ks-guard.service) -------------------------------
+killswitch:
+  enabled: true
+  dry_run: true            # first run logs only; set false to arm it
+  listen: 0.0.0.0
+  port: 8090
+  token: ${KS_TOKEN}       # in .env; callers send it as X-KS-Token
+  sites:                   # name -> ZTB site id
+    STL01: 4f430130-91fb-42cc-a0d5-a10a43fb36cd
+    DAL: 2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1
+    DC1: f28a59cb-8f86-4a44-b7b8-30fc70485143
+  default_site: STL01
+  source_levels:           # which level each detection source asks for
+    decoy: red             # anything touching the OT decoy = full lockdown
+    edr: orange            # EDR/XDR high-severity on a plant host
+    siem: orange
+    test: yellow
+  default_level: orange
+  notify: true             # uses the notify: channels above (Gmail)

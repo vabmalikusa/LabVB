@@ -1,0 +1,29 @@
+id,from,to,port,kind,expect,rule,what it proves
+T01,l1-hmi-01,l1-plc-01,502,tcp,ALLOW,6,Line 1 HMI reads its own PLCs over Modbus
+T02,l1-hmi-01,l2-plc-01,502,tcp,BLOCK,17,Line 1 HMI cannot touch Line 2 even on the same VLAN
+T03,l2-hmi-01,l2-plc-01,502,tcp,ALLOW,7,Line 2 HMI reads its own PLC
+T04,l1-hmi-01,l1-plc-01,22,tcp,BLOCK,17,The HMI gets Modbus only - no SSH to the PLC
+T05,l1-plc-01,l1-hmi-01,80,tcp,BLOCK,17,A PLC cannot start sessions toward the HMI
+T06,l1-plc-01,l2-plc-01,502,tcp,BLOCK,17,PLC to PLC across lines is blocked
+T07,l1-plc-01,l1-plc-02,502,tcp,ALLOW,MS28,PLC to PLC inside Line 1 is blocked (flips to ALLOW after the phase 6 micro-subnet)
+T08,stl-scada-01,l1-plc-01,502,tcp,ALLOW,8,SCADA (L3) polls Line 1 PLCs
+T09,stl-scada-01,l2-plc-01,502,tcp,ALLOW,8,SCADA (L3) polls Line 2 PLCs
+T10,stl-scada-01,l1-plc-01,22,tcp,BLOCK,17,SCADA gets Modbus only
+T11,stl-hist-01,stl-scada-01,4840,tcp,ALLOW,9,Historian pulls from SCADA over OPC UA
+T12,stl-hist-01,stl-ews-01,22,tcp,BLOCK,17,L3 servers are isolated from each other
+T13,stl-ews-01,l1-plc-01,22,tcp,ALLOW,10,Engineering workstation can SSH (program) a PLC
+T14,stl-ews-01,l2-hmi-01,22,tcp,ALLOW,10,Engineering workstation can SSH an HMI
+T15,stl-ews-01,l1-plc-01,502,tcp,ALLOW,10,Engineering workstation can read a PLC
+T16,it-endpoint-stl-01,stl-hist-01,443,tcp,ALLOW,11,IT (L4) sees the historian dashboard - the only IT to OT flow
+T17,it-endpoint-stl-01,stl-scada-01,4840,tcp,BLOCK,18,IT cannot reach SCADA
+T18,it-endpoint-stl-01,l1-plc-01,502,tcp,BLOCK,18,IT cannot reach a PLC (L4 to L1)
+T19,it-endpoint-stl-01,iot-printer-01,9100,tcp,ALLOW,12,IT can print to the label printer
+T20,it-endpoint-stl-01,iot-cam-01,80,tcp,BLOCK,20,IT cannot browse the camera
+T21,iot-cam-01,https://www.example.com/,443,https,ALLOW,13,Camera reaches its vendor cloud
+T22,iot-cam-01,it-endpoint-stl-01,22,tcp,BLOCK,21,A camera cannot reach anything internal
+T23,iot-printer-01,https://www.example.com/,443,https,BLOCK,16,The printer has no internet
+T24,l1-plc-01,https://www.example.com/,443,https,BLOCK,15,PLCs have no internet
+T25,stl-hist-01,https://www.example.com/,443,https,BLOCK,15,L3 servers have no general internet
+T26,stl-hist-01,https://deb.debian.org/,443,https,ALLOW,14,L3 servers reach only the patch repository (optional FQDN rule 14)
+T27,l1-plc-01,stl-scada-01,4840,tcp,BLOCK,17,A PLC cannot call up into L3
+T28,stl-scada-01,it-endpoint-stl-01,22,tcp,BLOCK,19,OT cannot reach IT

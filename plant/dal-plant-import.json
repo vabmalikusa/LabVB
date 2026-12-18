@@ -1,0 +1,1313 @@
+{
+ "policies": [
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-KS-YELLOW-REMOTE-ADMIN",
+   "sequence_number": 1,
+   "action": "drop",
+   "policy": {
+    "name": "DAL-PLANT-KS-YELLOW-REMOTE-ADMIN",
+    "policy_description": "KS yellow: no remote admin into the plant",
+    "type": "user",
+    "rks": "yellow",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "drop",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-ALL",
+     "dst_group_name": "NET-DAL-OT",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "SVC-REMOTE-ADMIN",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-KS-ORANGE-REMOTE-ADMIN",
+   "sequence_number": 2,
+   "action": "drop",
+   "policy": {
+    "name": "DAL-PLANT-KS-ORANGE-REMOTE-ADMIN",
+    "policy_description": "KS orange: levels are not cumulative, so repeat the remote-admin block",
+    "type": "user",
+    "rks": "orange",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "drop",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-ALL",
+     "dst_group_name": "NET-DAL-OT",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "SVC-REMOTE-ADMIN",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-KS-ORANGE-ISOLATE-IT",
+   "sequence_number": 3,
+   "action": "drop",
+   "policy": {
+    "name": "DAL-PLANT-KS-ORANGE-ISOLATE-IT",
+    "policy_description": "KS orange: cut IT off from OT",
+    "type": "user",
+    "rks": "orange",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "drop",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-IT",
+     "dst_group_name": "NET-DAL-OT",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-KS-RED-LOCKDOWN",
+   "sequence_number": 4,
+   "action": "drop",
+   "policy": {
+    "name": "DAL-PLANT-KS-RED-LOCKDOWN",
+    "policy_description": "KS red: everything east-west through the ZTB stops",
+    "type": "user",
+    "rks": "red",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "drop",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-ALL",
+     "dst_group_name": "NET-DAL-ALL",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-DNS",
+   "sequence_number": 5,
+   "action": "accept",
+   "policy": {
+    "name": "DAL-PLANT-DNS",
+    "policy_description": "Plant hosts resolve names via the DC1 DNS server",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "accept",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-ALL",
+     "dst_group_name": "NET-DAL-DNS",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "PORT-DNS",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-HMI1-PLC1",
+   "sequence_number": 6,
+   "action": "accept",
+   "policy": {
+    "name": "DAL-PLANT-HMI1-PLC1",
+    "policy_description": "Line 1 HMI reads its PLCs (Modbus)",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "accept",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "GRP-DAL-HMI-LINE1",
+     "dst_group_name": "GRP-DAL-PLC-LINE1",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "SVC-MODBUS",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-SCADA-PLC",
+   "sequence_number": 7,
+   "action": "accept",
+   "policy": {
+    "name": "DAL-PLANT-SCADA-PLC",
+    "policy_description": "SCADA (L3) polls PLCs",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "accept",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "GRP-DAL-SCADA",
+     "dst_group_name": "GRP-DAL-PLC-LINE1",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "SVC-MODBUS",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-EWS-PLC-MODBUS",
+   "sequence_number": 8,
+   "action": "accept",
+   "policy": {
+    "name": "DAL-PLANT-EWS-PLC-MODBUS",
+    "policy_description": "Engineering workstation reads PLCs",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "accept",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "GRP-DAL-ENGWS",
+     "dst_group_name": "GRP-DAL-PLC-LINE1",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "SVC-MODBUS",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-EWS-OT-SSH",
+   "sequence_number": 9,
+   "action": "accept",
+   "policy": {
+    "name": "DAL-PLANT-EWS-OT-SSH",
+    "policy_description": "Engineering workstation programs PLCs/HMI over SSH",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "accept",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "GRP-DAL-ENGWS",
+     "dst_group_name": "NET-DAL-OT",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "Port-ssh",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-IT-SCADA-OPCUA",
+   "sequence_number": 10,
+   "action": "accept",
+   "policy": {
+    "name": "DAL-PLANT-IT-SCADA-OPCUA",
+    "policy_description": "The one IT to OT flow: dashboards read SCADA over OPC UA",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "accept",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-IT",
+     "dst_group_name": "GRP-DAL-SCADA",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "SVC-OPCUA",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-CAM-CLOUD",
+   "sequence_number": 11,
+   "action": "accept",
+   "policy": {
+    "name": "DAL-PLANT-CAM-CLOUD",
+    "policy_description": "Camera reaches its vendor cloud only",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": true,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "accept",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "GRP-DAL-CAMERA",
+     "dst_group_name": "System-Private-Subnets-Group",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "PORT-HTTPS",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-OT-NO-INET",
+   "sequence_number": 12,
+   "action": "drop",
+   "policy": {
+    "name": "DAL-PLANT-OT-NO-INET",
+    "policy_description": "OT has no internet",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": true,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "drop",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-OT",
+     "dst_group_name": "System-Private-Subnets-Group",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-IOT-NO-INET",
+   "sequence_number": 13,
+   "action": "drop",
+   "policy": {
+    "name": "DAL-PLANT-IOT-NO-INET",
+    "policy_description": "IoT has no other internet",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": true,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "drop",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-IOT",
+     "dst_group_name": "System-Private-Subnets-Group",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-OT-EW-DROP",
+   "sequence_number": 14,
+   "action": "drop",
+   "policy": {
+    "name": "DAL-PLANT-OT-EW-DROP",
+    "policy_description": "OT east-west default drop",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "drop",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-OT",
+     "dst_group_name": "NET-DAL-OT",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-IT-TO-OT-DROP",
+   "sequence_number": 15,
+   "action": "drop",
+   "policy": {
+    "name": "DAL-PLANT-IT-TO-OT-DROP",
+    "policy_description": "IT cannot reach OT",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "drop",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-IT",
+     "dst_group_name": "NET-DAL-OT",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-OT-TO-IT-DROP",
+   "sequence_number": 16,
+   "action": "drop",
+   "policy": {
+    "name": "DAL-PLANT-OT-TO-IT-DROP",
+    "policy_description": "OT cannot reach IT",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "drop",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-OT",
+     "dst_group_name": "NET-DAL-IT",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-IT-TO-IOT-DROP",
+   "sequence_number": 17,
+   "action": "drop",
+   "policy": {
+    "name": "DAL-PLANT-IT-TO-IOT-DROP",
+    "policy_description": "IT cannot browse IoT",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "drop",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-IT",
+     "dst_group_name": "NET-DAL-IOT",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  },
+  {
+   "is_module": false,
+   "name": "DAL-PLANT-IOT-TO-PRIV-DROP",
+   "sequence_number": 18,
+   "action": "drop",
+   "policy": {
+    "name": "DAL-PLANT-IOT-TO-PRIV-DROP",
+    "policy_description": "IoT reaches nothing internal",
+    "type": "user",
+    "rks": "green",
+    "is_shadow_policy": false,
+    "disable_log_throttling": false,
+    "disable_logging": false,
+    "template_id": null,
+    "is_recommended": false,
+    "site_name": "ZTB-US-DAL-Dallas02",
+    "site_display_name": "ZTB-US-DAL",
+    "is_module": false
+   },
+   "policy_rules": [
+    {
+     "sequence_number": 1,
+     "site_id": "2a6d25c1-1afb-45e7-86b5-ab6ea3fcd4e1",
+     "src_group_negate": false,
+     "dst_group_negate": false,
+     "src_port_group_id": 0,
+     "dst_port_group_negate": false,
+     "action": "drop",
+     "log": true,
+     "src_zone_group_id": 0,
+     "dst_zone_group_id": 0,
+     "src_zone_negate": false,
+     "dst_zone_negate": false,
+     "dst_app_segment_id": null,
+     "action_params": null,
+     "module_rule_id": null,
+     "src_group_name": "NET-DAL-IOT",
+     "dst_group_name": "System-Private-Subnets-Group",
+     "dst_app_segment_name": "",
+     "ts_group_name": "",
+     "dst_port_group_name": "",
+     "src_zone_group_name": "",
+     "dst_zone_group_name": "",
+     "src_zone_type": "",
+     "dst_zone_type": ""
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "name": "NET-DAL-ALL",
+   "display_name": "NET-DAL-ALL",
+   "type": "network",
+   "owner": "user",
+   "autonomous": false,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "ip_prefix": [
+     "10.20.0.0/16"
+    ],
+    "ip_prefix_local": [
+     "10.20.0.0/16"
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "10.20.0.0/16"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "NET-DAL-OT",
+   "display_name": "NET-DAL-OT",
+   "type": "network",
+   "owner": "user",
+   "autonomous": false,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 2,
+   "member_attributes": {
+    "ip_prefix": [
+     "10.20.30.0/24",
+     "10.20.50.0/24"
+    ],
+    "ip_prefix_local": [
+     "10.20.30.0/24",
+     "10.20.50.0/24"
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "10.20.30.0/24",
+    "10.20.50.0/24"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "NET-DAL-IT",
+   "display_name": "NET-DAL-IT",
+   "type": "network",
+   "owner": "user",
+   "autonomous": false,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "ip_prefix": [
+     "10.20.20.0/24"
+    ],
+    "ip_prefix_local": [
+     "10.20.20.0/24"
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "10.20.20.0/24"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "NET-DAL-IOT",
+   "display_name": "NET-DAL-IOT",
+   "type": "network",
+   "owner": "user",
+   "autonomous": false,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "ip_prefix": [
+     "10.20.60.0/24"
+    ],
+    "ip_prefix_local": [
+     "10.20.60.0/24"
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "10.20.60.0/24"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "NET-DAL-DNS",
+   "display_name": "NET-DAL-DNS",
+   "type": "network",
+   "owner": "user",
+   "autonomous": false,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "ip_prefix": [
+     "10.0.100.100/32"
+    ],
+    "ip_prefix_local": [
+     "10.0.100.100/32"
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "10.0.100.100/32"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "GRP-DAL-PLC-LINE1",
+   "display_name": "GRP-DAL-PLC-LINE1",
+   "type": "device",
+   "owner": "user",
+   "autonomous": true,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "ip_prefix": [],
+    "device_attribute": [
+     "Tags"
+    ],
+    "attribute_value": [
+     "dal-plc-line1"
+    ],
+    "operator": [
+     ""
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "dal-plc-line1"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "GRP-DAL-HMI-LINE1",
+   "display_name": "GRP-DAL-HMI-LINE1",
+   "type": "device",
+   "owner": "user",
+   "autonomous": true,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "ip_prefix": [],
+    "device_attribute": [
+     "Tags"
+    ],
+    "attribute_value": [
+     "dal-hmi-line1"
+    ],
+    "operator": [
+     ""
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "dal-hmi-line1"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "GRP-DAL-SCADA",
+   "display_name": "GRP-DAL-SCADA",
+   "type": "device",
+   "owner": "user",
+   "autonomous": true,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "ip_prefix": [],
+    "device_attribute": [
+     "Tags"
+    ],
+    "attribute_value": [
+     "dal-scada"
+    ],
+    "operator": [
+     ""
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "dal-scada"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "GRP-DAL-ENGWS",
+   "display_name": "GRP-DAL-ENGWS",
+   "type": "device",
+   "owner": "user",
+   "autonomous": true,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "ip_prefix": [],
+    "device_attribute": [
+     "Tags"
+    ],
+    "attribute_value": [
+     "dal-engws"
+    ],
+    "operator": [
+     ""
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "dal-engws"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "GRP-DAL-CAMERA",
+   "display_name": "GRP-DAL-CAMERA",
+   "type": "device",
+   "owner": "user",
+   "autonomous": true,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "ip_prefix": [],
+    "device_attribute": [
+     "Tags"
+    ],
+    "attribute_value": [
+     "dal-camera"
+    ],
+    "operator": [
+     ""
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "dal-camera"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "SVC-MODBUS",
+   "display_name": "SVC-MODBUS",
+   "type": "l4port",
+   "owner": "user",
+   "autonomous": false,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "port_group": [
+     "tcp:502"
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "tcp:502"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "SVC-OPCUA",
+   "display_name": "SVC-OPCUA",
+   "type": "l4port",
+   "owner": "user",
+   "autonomous": false,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "port_group": [
+     "tcp:4840"
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "tcp:4840"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "SVC-REMOTE-ADMIN",
+   "display_name": "SVC-REMOTE-ADMIN",
+   "type": "l4port",
+   "owner": "user",
+   "autonomous": false,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 3,
+   "member_attributes": {
+    "port_group": [
+     "tcp:22",
+     "tcp:3389",
+     "tcp:445"
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "tcp:22",
+    "tcp:3389",
+    "tcp:445"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "PORT-HTTPS",
+   "display_name": "PORT-HTTPS",
+   "type": "l4port",
+   "owner": "user",
+   "autonomous": false,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "port_group": [
+     "tcp:443"
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "tcp:443"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "Port-ssh",
+   "display_name": "Port-ssh",
+   "type": "l4port",
+   "owner": "user",
+   "autonomous": false,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 1,
+   "member_attributes": {
+    "port_group": [
+     "tcp:22"
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "tcp:22"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  },
+  {
+   "name": "PORT-DNS",
+   "display_name": "PORT-DNS",
+   "type": "l4port",
+   "owner": "user",
+   "autonomous": false,
+   "is_recommended": false,
+   "hidden": false,
+   "members_count": 2,
+   "member_attributes": {
+    "port_group": [
+     "tcp:53",
+     "udp:53"
+    ]
+   },
+   "membership_info": null,
+   "members": [
+    "tcp:53",
+    "udp:53"
+   ],
+   "member_groups": "",
+   "parent_groups": "",
+   "has_groups": "",
+   "policy_count": 0,
+   "permissions": "full"
+  }
+ ]
+}

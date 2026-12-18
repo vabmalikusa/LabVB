@@ -1,0 +1,12 @@
+[Unit]
+Description=ZTB live lab demo console (ztbdemo.py)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/ztb-demo
+ExecStart=/usr/bin/python3 /opt/ztb-demo/ztbdemo.py
+Restart=on-failure
+Environment=ZTBDEMO_PORT=8088
+
+[Install]
+WantedBy=multi-user.target
